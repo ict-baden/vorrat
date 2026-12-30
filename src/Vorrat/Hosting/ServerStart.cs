@@ -51,6 +51,7 @@ internal sealed class ServerStart(
         SetupCode = await setup.PrepareAsync(ct);
         if (SetupCode is not null)
         {
+            // Nie als Warnung: Warnungen stehen auch in der Ereignisanzeige von Windows, und die liest jeder Benutzer des Rechners.
             log.LogInformation("Der Server ist noch nicht eingerichtet. Einrichtungscode: {Code} (auch in {File})", SetupCode, folder.Path(SetupService.CodeFile));
         }
         foreach (var proxy in options.TrustedProxies.Where(p => Networks.TryParse(p, out var network) && network.PrefixLength < network.BaseAddress.GetAddressBytes().Length * 8))

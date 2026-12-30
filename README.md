@@ -33,21 +33,9 @@
   <sub>It runs on your own server, on Windows, Linux or in a container. The computers need no extra program. No cloud, no editions, no licence key.</sub>
 </p>
 
-<!--
-  DEMO VIDEO GOES HERE (same place as in the README of Setzerei).
-  When docs/assets/vorrat-demo-en.mp4, vorrat-demo-de.mp4 and demo-preview.webp exist, put this in place of the picture below:
-
 <p align="center">
   <a href="docs/assets/vorrat-demo-en.mp4"><img src="docs/assets/demo-preview.webp" alt="Short preview of the demo video: Vorrat in the browser, from a new update to the installed one" width="800"></a><br>
   <sub><a href="docs/assets/vorrat-demo-en.mp4"><b>Watch the demo video</b></a> &nbsp;·&nbsp; <a href="docs/assets/vorrat-demo-de.mp4">German version</a></sub>
-</p>
--->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/overview-dark.png">
-    <img alt="Overview: 102 of 120 computers are up to date. Below it, what needs somebody today, for example a paused rollout and five computers with errors, and a bar for every group." src="docs/assets/screenshots/overview-light.png" width="860">
-  </picture><br>
-  <sub>Are my computers up to date? The overview answers that first, and then says what needs you today.</sub>
 </p>
 
 ## Try it in one minute

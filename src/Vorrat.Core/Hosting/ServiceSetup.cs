@@ -71,6 +71,7 @@ internal sealed class ServiceSetup
         {
             _ = Run("sc.exe", ["stop", Name], mayFail: true); // läuft vielleicht gar nicht
             Run("sc.exe", ["delete", Name]);
+            _ = Run("reg.exe", ["delete", EventSource, "/f"], mayFail: true);
         }
         else if (OperatingSystem.IsLinux())
         {
@@ -135,6 +136,9 @@ internal sealed class ServiceSetup
             """.ReplaceLineEndings("\n");
     }
 
+    /// <summary>Eintrag der Quelle, unter der sich der Dienst in der Ereignisanzeige meldet.</summary>
+    private string EventSource => $@"HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\{Name}";
+
     [SupportedOSPlatform("windows")]
     private void InstallWindows(string program, string dataFolder)
     {
@@ -150,8 +154,10 @@ internal sealed class ServiceSetup
         // Das Dienstkonto gibt es erst mit dem Dienst; es braucht den Datenordner und muss das Programm lesen dürfen.
         var account = new NTAccount(WindowsAccount);
         Grant(folder.Root, account, FileSystemRights.FullControl);
-        FolderGuard.GrantFiles(folder.Root, account);
+        FolderGuard.GrantProtected(folder.Root, account);
         Grant(Path.GetDirectoryName(program)!, account, FileSystemRights.ReadAndExecute);
+        // Quelle in der Ereignisanzeige: Anlegen darf sie nur ein Administrator. Ohne sie bliebe ein Dienst stumm, der nicht einmal sein eigenes Protokoll schreiben kann.
+        Run("reg.exe", ["add", EventSource, "/v", "EventMessageFile", "/t", "REG_EXPAND_SZ", "/d", @"%SystemRoot%\Microsoft.NET\Framework64\v4.0.30319\EventLogMessages.dll", "/f"]);
         Run("sc.exe", ["start", Name]);
         Console.WriteLine($"Dienst „{Name}“ eingerichtet und gestartet, Konto {WindowsAccount}, Datenordner {folder.Root}.");
         ShowHint(folder.Root);

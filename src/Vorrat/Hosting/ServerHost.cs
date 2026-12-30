@@ -146,9 +146,24 @@ internal static class ServerHost
         {
             logging.Services.AddSingleton<ILoggerProvider>(sp => new FileLogProvider(sp.GetRequiredService<DataFolder>().Logs, options.Log.RetainDays, options.Log.MaxFileMegabytes * 1024L * 1024L, sp.GetRequiredService<TimeProvider>()));
         }
+        if (OperatingSystem.IsWindows()) LimitEventLog(logging);
         // Als Dienst meldet AddWindowsService das Ereignisprotokoll schon selbst an.
         if (OperatingSystem.IsWindows() && options.Log.EventLog && !WindowsServiceHelpers.IsWindowsService()) logging.AddEventLog(new EventLogSettings { SourceName = ServiceName });
     }
+
+    /// <summary>
+    /// In die Ereignisanzeige kommen nur Warnungen und Fehler, unter dem Dienstnamen (die Quelle legt <c>service install</c> an, das Dienstkonto selbst dürfte es nicht).
+    /// Das Anwendungsprotokoll liest jeder Benutzer des Rechners: Der Einrichtungscode, eine gewöhnliche Meldung, darf dort nie stehen.
+    /// </summary>
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+    private static void LimitEventLog(ILoggingBuilder logging)
+    {
+        logging.AddFilter<EventLogLoggerProvider>(null, LogLevel.Warning);
+        logging.Services.Configure<EventLogSettings>(SetSource);
+    }
+
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+    private static void SetSource(EventLogSettings settings) => settings.SourceName = ServiceName;
 
     private static void AddConsole(ILoggingBuilder logging) => logging.AddSimpleConsole(console =>
     {

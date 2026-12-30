@@ -250,7 +250,7 @@ Values come from `vorrat.json` in the data folder, then from environment variabl
 | `log.file` | `VORRAT_LOG_FILE` | `true` | Write log files |
 | `log.retainDays` | `VORRAT_LOG_RETAIN_DAYS` | 30 | Days to keep log files |
 | `log.maxFileMegabytes` | `VORRAT_LOG_MAX_FILE_MEGABYTES` | 20 | Size at which a new file begins |
-| `log.eventLog` | `VORRAT_LOG_EVENT_LOG` | `false` | Also use the Windows event log |
+| `log.eventLog` | `VORRAT_LOG_EVENT_LOG` | `false` | Also write warnings and errors to the Windows event log (*Windows Logs › Application*, source `ictbaden-vorrat`). The Windows service always does |
 | `setup.code` | `VORRAT_SETUP_CODE` | random | Fixed setup code, at least 12 letters or digits |
 | `setup.adminUser` | `VORRAT_SETUP_ADMIN_USER` | – | Set up without the assistant |
 | `setup.adminPassword` | `VORRAT_SETUP_ADMIN_PASSWORD` | – | Its first password; has to be changed at the first sign-in |

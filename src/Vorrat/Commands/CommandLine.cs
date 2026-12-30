@@ -2,6 +2,7 @@
 using System.Net;
 using System.Security.Cryptography;
 using System.Text;
+using Microsoft.Extensions.Hosting.WindowsServices;
 using Vorrat.Core;
 using Vorrat.Core.Audit;
 using Vorrat.Core.Content;
@@ -107,6 +108,10 @@ internal static partial class CommandLine
             if (arguments.Has("info")) return Info(arguments);
             return await RunAsync(arguments);
         }
+        catch (Exception ex) when (ReportToWindows(ex))
+        {
+            throw; // kommt nie vor: ReportToWindows vermerkt nur und lässt die Behandlung unten entscheiden
+        }
         catch (UsageException ex)
         {
             Console.Error.WriteLine($"{ex.Message} Aufruf und Optionen: vorrat --help");
@@ -131,6 +136,24 @@ internal static partial class CommandLine
             Console.Error.WriteLine(ex.Message);
             return 1;
         }
+    }
+
+    /// <summary>
+    /// Ein Windows-Dienst hat keine Konsole. Woran sein Start gescheitert ist, steht deshalb auch in der Ereignisanzeige (Windows-Protokolle › Anwendung).
+    /// </summary>
+    /// <returns>Immer <c>false</c>: Die Ausnahme geht unverändert weiter.</returns>
+    private static bool ReportToWindows(Exception exception)
+    {
+        if (!OperatingSystem.IsWindows() || !WindowsServiceHelpers.IsWindowsService()) return false;
+        try
+        {
+            System.Diagnostics.EventLog.WriteEntry(ServerHost.ServiceName, exception is ConfigurationException or ApiException ? exception.Message : exception.ToString(), System.Diagnostics.EventLogEntryType.Error);
+        }
+        catch (Exception ex) when (ex is System.Security.SecurityException or InvalidOperationException or System.ComponentModel.Win32Exception or ArgumentException)
+        {
+            // ohne eingerichtete Quelle geht es nicht; der Dienst scheitert dann wie bisher
+        }
+        return false;
     }
 
     private static Task<int> RunAsync(Arguments args) => args.Words switch

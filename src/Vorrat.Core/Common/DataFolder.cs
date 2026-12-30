@@ -107,6 +107,14 @@ public sealed class DataFolder
     [SupportedOSPlatform("windows")]
     private static void CreateWindowsFolder(string path)
     {
+        // Wie bei Dateien: In einem geschützten Ordner gelten dessen Rechte. Legt ein Administrator „logs“ an (service install), käme das Dienstkonto sonst nicht hinein,
+        // und der Dienst bräche beim Start ab, ohne es irgendwo vermerken zu können.
+        var parent = System.IO.Path.GetDirectoryName(System.IO.Path.TrimEndingDirectorySeparator(path));
+        if (parent is not null && Directory.Exists(parent) && FolderGuard.IsPrivate(parent))
+        {
+            Directory.CreateDirectory(path);
+            return;
+        }
         var security = new DirectorySecurity();
         security.SetAccessRuleProtection(isProtected: true, preserveInheritance: false);
         foreach (var sid in PrivateAccounts())

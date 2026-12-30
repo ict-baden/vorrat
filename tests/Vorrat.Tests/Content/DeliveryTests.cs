@@ -111,6 +111,7 @@ public sealed class DeliveryTests
         {
             b.Services.AddSingleton(new Core.Sync.UpstreamEndpoints { Service = new Uri("http://127.0.0.1:1"), ContentHosts = [] });
             b.Services.AddSingleton<IContentUsage>(usage);
+            b.Services.AddSingleton(new DiskSpace(_ => 500L << 30)); // Baurechner haben oft weniger frei als die verlangte Reserve
         });
         await app.StartAsync();
         await app.Services.GetRequiredService<SetupService>().CompleteAsync(new SetupInput { Code = app.Services.GetRequiredService<ServerStart>().SetupCode, InstanceName = "Test", Language = "de", TimeZone = "Europe/Berlin", Admin = new SetupAdmin { UserName = "admin", DisplayName = "Anna Admin", Password = VorratFixture.Password } }, new ClientInfo("127.0.0.1", null));

@@ -59,10 +59,17 @@ internal static class FolderGuard
         foreach (var entry in entries.Prepend<FileSystemInfo>(directory)) SetOwner(entry, new SecurityIdentifier(WellKnownSidType.BuiltinAdministratorsSid, null));
     }
 
-    /// <summary>Gibt einem Konto Zugriff auf Dateien, die ihre Rechte nicht vom Ordner erben (Hauptschlüssel, Datenbank, Sicherungen).</summary>
+    /// <summary>Gibt einem Konto Zugriff auf Ordner und Dateien, die ihre Rechte nicht vom Datenordner erben (Hauptschlüssel, Datenbank, Sicherungen).</summary>
     [SupportedOSPlatform("windows")]
-    public static void GrantFiles(string path, IdentityReference account)
+    public static void GrantProtected(string path, IdentityReference account)
     {
+        foreach (var directory in new DirectoryInfo(path).EnumerateDirectories("*", SearchOption.AllDirectories))
+        {
+            var security = directory.GetAccessControl();
+            if (!security.AreAccessRulesProtected) continue;
+            security.AddAccessRule(new FileSystemAccessRule(account, FileSystemRights.FullControl, InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit, PropagationFlags.None, AccessControlType.Allow));
+            directory.SetAccessControl(security);
+        }
         foreach (var file in new DirectoryInfo(path).EnumerateFiles("*", SearchOption.AllDirectories))
         {
             var security = file.GetAccessControl();
