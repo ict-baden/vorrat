@@ -133,12 +133,12 @@ Mitgelieferte Rollen: Administrator, Freigeber, Betreuer (Rechner und Gruppen), 
 
 ## 7. Befehlszeile
 
-`vorrat` (Server), `--demo`, `--data`, `--urls`, `--client-urls`, `service install|uninstall`, `sync`, `export`, `import`, `status` (Exitcodes für Überwachung), `backup`, `restore`, `audit verify`, `--info`, `--version`.
+`vorrat` (Server), `--demo` (mit `--language`), `--data`, `--urls`, `--client-urls`, `service install|uninstall`, `sync`, `export`, `import`, `status` (Exitcodes für Überwachung), `backup`, `restore`, `audit verify`, `--info`, `--version`.
 
 - Den Abgleich macht der laufende Server, `sync` verlangt ihn nur und wartet. `export` und `import` arbeiten selbst, mit und ohne laufenden Server; ein Alleinrecht in der Datenbank hält sie und den Server auseinander.
 - Exitcodes: 0 in Ordnung, 1 gescheitert, 2 falscher Aufruf; `status` kennt dazu 3 (etwas braucht Aufmerksamkeit) und 4 (ernstes Problem oder Server aus). Einzelheiten in [`docs/command-line.md`](docs/command-line.md).
-- Die Hilfe ist englisch, Ergebnisse und Meldungen auf der Konsole sind deutsch.
-- `--demo` verbindet sich mit nichts außerhalb des eigenen Rechners und schreibt nur in seinen Ordner.
+- Die Hilfe ist englisch, Ergebnisse und Meldungen auf der Konsole sind deutsch. Nur die Demo meldet sich in ihrer eigenen Sprache.
+- `--demo` verbindet sich mit nichts außerhalb des eigenen Rechners und schreibt nur in seinen Ordner. `--language` wählt die Sprache der Beispieldaten; ohne Angabe gilt die des Systems, sonst Englisch. Namen, Bemerkungen und Titel stehen in `demo.<sprache>.json`.
 
 ## 8. Grenzen der ersten Version
 

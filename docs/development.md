@@ -11,7 +11,7 @@ dotnet run --project src/Vorrat -- --demo
 
 The foundation (data, sign-in, rights, audit log, operation, building blocks of the interface) comes from [Setzerei](https://github.com/ict-baden/setzerei), another project of ICT Baden under the same licence, and keeps its rules.
 
-The demo listens on `http://127.0.0.1:9330`, keeps its data in a folder of its own under the temp directory and deletes it at the end. It ignores `vorrat.json` and all `VORRAT_…` variables, so it never touches a real installation. Accounts and password are printed on the console. The access for Windows computers is closed there unless you name an address with `--client-urls`.
+The demo listens on `http://127.0.0.1:9330`, keeps its data in a folder of its own under the temp directory and deletes it at the end. It ignores `vorrat.json` and all `VORRAT_…` variables, so it never touches a real installation. Accounts and password are printed on the console. Its data speak the language of the system; `--language en|de|es|fr|zh-Hans` chooses another one. The access for Windows computers is closed there unless you name an address with `--client-urls`.
 
 To work on a normal server with a separate folder:
 
@@ -70,7 +70,7 @@ One of the tests opens all pages in all languages and reports missing texts, hor
 
 `saving.test.mjs` types into the pages while the answer to saving is held back; a new page that stays open after saving belongs in its list. Helpers in `support.mjs`: `startServer()` with `restart()`, which ends the process without warning and starts it again on the same data and address.
 
-`node tools/screenshots/screenshots.mjs <folder>` takes pictures of every page of the demo for a visual check, with `--languages`, `--schemes light,dark`, `--width` and `--full` for whole pages. `product-shots.mjs`, `shrink.py` and `banner.mjs` next to it make the pictures in `docs/assets`; the head of `product-shots.mjs` shows the commands. For English pictures the invented names of the demo, which are German, are translated on the way to the browser.
+`node tools/screenshots/screenshots.mjs <folder>` takes pictures of every page of the demo for a visual check, with `--languages`, `--schemes light,dark`, `--width` and `--full` for whole pages. `product-shots.mjs`, `shrink.py` and `banner.mjs` next to it make the pictures in `docs/assets`; the head of `product-shots.mjs` shows the commands. Every language gets a demo of its own, started with `--language`, so the made-up names fit the interface. In the browser tests the demo is German; `startServer({ demo: true, language: 'en' })` changes that.
 
 ### Continuous integration
 
@@ -118,7 +118,7 @@ A module consists of a folder in `Vorrat.Core` and one in `Vorrat/Api`. Everythi
 | References to stored content | `services.AddContentReference(table, column)`; otherwise the cleanup deletes the content |
 | Encrypted columns | `services.AddSecretColumn(table, column)`, so that the server notices a wrong master key |
 | Events of the server | `IEventLog.WriteAsync(new OperationalEvent(…))`; texts `event.<type>` and `event.type.<type>`. Alert rules pick them up by themselves. |
-| Demo data | class implementing `IDemoSeeder`. While the data is created, the clock of the server starts 90 days ago (`context.Time.TravelTo`), so that approvals, rollouts and history arise through the real services at their own time. |
+| Demo data | class implementing `IDemoSeeder`. While the data is created, the clock of the server starts 90 days ago (`context.Time.TravelTo`), so that approvals, rollouts and history arise through the real services at their own time. Names and remarks are in `demo.<language>.json` (`context.Texts["group.lab"]`); code tells groups and computers apart by fixed keys (`lab`, `lab-04`), never by name. |
 | Connections to the outside | ask `Outbound` (Microsoft) or `VorratOptions.RequireReachable` (everything else) right before connecting; the demo must never leave the computer |
 
 ### The modules of the update server
@@ -179,4 +179,4 @@ Every change calls `IAuditLog.AppendAsync(tx, actor, entry)` in its own transact
 
 ### Texts
 
-Texts are only in `src/Vorrat/wwwroot/i18n/<module>.<language>.json`, for the browser and the server alike (`ITexts`). Texts for the console and the log are German and stay in the code; only the help of the command line is English.
+Texts are only in `src/Vorrat/wwwroot/i18n/<module>.<language>.json`, for the browser and the server alike (`ITexts`). Texts for the console and the log are German and stay in the code; only the help of the command line is English, and the demo announces itself in its own language.

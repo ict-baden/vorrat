@@ -2,9 +2,12 @@
 
 What is missing or different than you might expect.
 
-## Not available yet
+## What Vorrat does not do
 
-Vorrat is being built. The server part is there: catalogue, sync with Microsoft, computers, approvals and rollouts, the access for Windows computers, transfer packages, reports and the command line. All of it has pages in the browser and is also available through the API.
+- **No drivers**, and no updates with encrypted files, which includes some feature updates.
+- **No packages of your own.** Vorrat distributes updates from Microsoft, unchanged, and nothing else.
+- **No Windows 7 or 8.1.** They would need files to update their own Windows Update first.
+- **One version of Windows tried.** Searching, approving, downloading, installing and reporting were tried with a real Windows 11 26H2. Other versions speak the same protocol but were not tried, see [windows-access.md](windows-access.md#tried-with-a-real-computer). Start with a few computers.
 
 ## Operation
 
@@ -37,7 +40,7 @@ Vorrat is being built. The server part is there: catalogue, sync with Microsoft,
 - **The certificate authority cannot be replaced** in the browser, and it is valid only for the names it was created with. For another name see [installation.md](installation.md#another-name-later); every computer then needs the new authority.
 - **Drivers** and updates with encrypted files (feature updates) are never offered to computers.
 - **A maintenance window limits what the server offers, not what Windows does.** Installing and restarting inside the window depend on the policy of the computers, and after a change of the window they need a new one. Some computers miss maintenance windows shorter than three hours. [What the server controls and what Windows decides](windows-access.md#maintenance-windows).
-- **To be confirmed with real computers.** The answers follow the specification (MS-WUSP) and a recording of Windows 11 26H2, and the tests use a replica of that client. See [windows-access.md](windows-access.md#not-yet-confirmed-with-a-real-computer) for the points the recording does not cover.
+- **Some points are not confirmed with a real computer**, for example how exactly Windows keeps to a maintenance window. They are listed in [windows-access.md](windows-access.md#not-yet-confirmed-with-a-real-computer). The automatic tests use a replica of the client of Windows 11 26H2.
 
 ## Sign-in and data
 
@@ -54,7 +57,7 @@ Vorrat is being built. The server part is there: catalogue, sync with Microsoft,
 ## Demo
 
 - **There are no update files.** They exist only as entries in the database, so creating a package shows the estimate and then ends with VOR-6009, and Windows computers get no files from the demo.
-- **The invented names are German** in every language: groups, rules, rollouts and notes. The pictures in `docs/assets/screenshots` show them translated.
+- **The invented names have one language**, chosen at the start with `--language`. Switching the interface to another one translates the pages, not the groups, rules and notes. People have the same names everywhere, and all times are those of Berlin.
 - **It connects to nothing outside the computer.** A sync is refused, and mail servers, webhooks and sign-in services work only on `127.0.0.1`.
 
 ## Alerts
@@ -64,7 +67,7 @@ Vorrat is being built. The server part is there: catalogue, sync with Microsoft,
 
 ## User interface
 
-- The translations into Spanish, French and Chinese have not been checked by native speakers. The help of the command line is English; its results and the log are German.
+- The translations into Spanish, French and Chinese have not been checked by native speakers. The help of the command line is English; its results and the log are German. Only the demo starts with a few lines in its own language.
 - The interface is tested with current versions of Chrome and Edge. Firefox and Safari should work, but are not part of the tests.
 - After the first certificate has been issued in the setup assistant, somebody has to restart the service by hand; the last page of the assistant shows the command.
 - Uploading a package goes on after an interruption as long as the page stays open. After a reload the files have to be chosen again and are uploaded from the beginning.

@@ -121,7 +121,7 @@
   "settings.serving.clients.maxRevisions": "Mises à jour par réponse",
   "settings.serving.clients.maxRevisions.description": "Moins à la fois signifie plus de réponses. WSUS utilise 200.",
   "settings.serving.clients.reportMinutes": "Rapport après",
-  "settings.serving.clients.reportMinutes.description": "Les ordinateurs rassemblent leurs rapports pendant environ ce délai. Windows décide lui-même du moment de l'envoi ; cela peut prendre jusqu'à un quart d'heure de plus.",
+  "settings.serving.clients.reportMinutes.description": "Les ordinateurs rassemblent leurs rapports pendant environ ce délai. Windows décide lui-même du moment de l’envoi ; cela peut prendre jusqu’à un quart d’heure de plus.",
   "settings.sync.connection": "Connexion à Microsoft",
   "settings.sync.connection.description": "Si et comment ce serveur obtient les mises à jour de Microsoft.",
   "settings.sync.connection.mode": "Source des mises à jour",

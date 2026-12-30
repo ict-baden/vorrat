@@ -4,7 +4,7 @@ One program is both the server and its commands. `vorrat --help` shows all of th
 
 Commands work on the data folder directly. Run them on the server, as the account of the service or as administrator (Linux: `sudo -u <account>` or `docker exec vorrat ./vorrat …`), and name the folder with `--data` if it is not the default one. Whoever can do this has every right on the server; what the commands change appears in the audit log as *Konsole*.
 
-The help is in English. Results and errors are in German at present; scripts should use the exit codes and `status --json`.
+The help is in English. Results and errors are in German at present, apart from the first lines of the demo; scripts should use the exit codes and `status --json`.
 
 ## Exit codes
 
@@ -17,6 +17,18 @@ The help is in English. Results and errors are in German at present; scripts sho
 | 4 | `status` only: serious problem, or the server is not running. |
 
 `Ctrl+C` in `sync`, `export` and `import` cancels the work properly and ends with 1.
+
+## vorrat --demo
+
+```bash
+vorrat --demo [--language <code>] [--urls <address>] [--data <folder>]
+```
+
+Starts a server with a made-up plant at `http://127.0.0.1:9330` and shows the accounts and their password. It listens only on this computer, contacts nothing outside, ignores the settings of an installed server and deletes its data at the end (`Ctrl+C`), unless you name a folder with `--data`.
+
+| Option | |
+|---|---|
+| `--language <code>` | language of the made-up names, remarks and of the server: `en`, `de`, `es`, `fr` or `zh-Hans`. By default the language of the system, or English if it is none of these. The interface itself follows the browser, as always. |
 
 ## vorrat sync
 

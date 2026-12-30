@@ -11,7 +11,7 @@ Everything is in the database and in the [data folder](installation.md#data-fold
 | **Accounts:** name, user name, email address, language, groups, roles; passwords only as a hash | *Users* |
 | **Sessions and accesses:** time, address, kind of browser or computer | *Users*, own account |
 | **Windows computers:** name, network address, version and language of Windows, model, which updates are needed, installed or failed, and when; notes and reasons people enter. The history of single events is kept for 90 days by default. The signed-in user of a computer is not transmitted. | *Computers*, *Settings › Computers* |
-| **Decisions about updates:** who approved, declined or withdrew what and when, with comment. Kept for good as evidence, also after a group is deleted. | *Evidence*, *Audit log* |
+| **Decisions about updates:** who approved, declined or withdrew what and when, with comment. Kept for good as evidence, also after a group is deleted. | *Reports*, *Audit log* |
 | **Daily figures:** number of computers by standing for every group, for 400 days | *Overview* |
 | **Transfer packages:** other servers with their public key, who created or imported a package. A package contains updates and, if chosen, approvals with their comments and names of groups; never computers or accounts. | *Transfer* |
 | **Events and alerts:** what happened on the server and which alerts were sent | *Administration*. How long they are kept is set under *Settings › Retention*. |
@@ -27,7 +27,7 @@ The server gets updates from Microsoft once somebody starts the first sync, unle
 
 Beyond that the server connects only to systems somebody has set up on it: mail server, sign-in services and webhooks. Windows computers connect to the server; it never contacts them by itself. The browser loads everything from the server itself, no fonts or scripts from elsewhere. Links to the documentation and to ict-baden.de open only when somebody clicks them.
 
-The demo (`--demo`) uses made-up data in a temporary folder and deletes it at the end. It connects only to the computer it runs on.
+The demo (`--demo`) uses made-up data in a temporary folder and deletes it at the end. For its language it looks at the language of your system. It connects only to the computer it runs on.
 
 ## Deleting
 
