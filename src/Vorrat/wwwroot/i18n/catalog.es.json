@@ -1,0 +1,4 @@
+{
+  "catalog.notice.unpublished": "Se interrumpió una sincronización o la importación de un paquete. Las reglas y las nuevas oleadas esperan hasta que la sincronización termine o el paquete se importe de nuevo.",
+  "catalog.numbersExhausted": "Este servidor ha agotado todos los números para actualizaciones. Póngase en contacto con el soporte."
+}

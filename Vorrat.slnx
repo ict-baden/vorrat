@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Vorrat.Core/Vorrat.Core.csproj" />
+    <Project Path="src/Vorrat.Microsoft/Vorrat.Microsoft.csproj" />
+    <Project Path="src/Vorrat.Protocol/Vorrat.Protocol.csproj" />
+    <Project Path="src/Vorrat/Vorrat.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Vorrat.Microsoft.Tests/Vorrat.Microsoft.Tests.csproj" />
+    <Project Path="tests/Vorrat.Protocol.Tests/Vorrat.Protocol.Tests.csproj" />
+    <Project Path="tests/Vorrat.Tests/Vorrat.Tests.csproj" />
+  </Folder>
+</Solution>

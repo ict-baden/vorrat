@@ -1,0 +1,20 @@
+<!-- SPDX-License-Identifier: MIT -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Microsoft-Seite: Abgleich über MS-WSUSSS, CAB-Entpacker, Update-XML, Dateien laden. Reine Bibliothek ohne Fremdpakete und ohne Bezug auf andere Projekte. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- Bewusst nicht Vorrat.Microsoft: Ein Namensraum mit diesem Namen verdeckt in ganz Vorrat.* den echten Namensraum Microsoft. -->
+    <RootNamespace>Vorrat.Upstream</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Upstream\microsoft-root-2011.pem" LogicalName="microsoft-root-2011.pem" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Vorrat.Microsoft.Tests" />
+  </ItemGroup>
+</Project>

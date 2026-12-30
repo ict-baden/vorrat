@@ -1,0 +1,5 @@
+<!-- SPDX-License-Identifier: MIT. Erfundenes Beispiel in der Form von Microsofts Update-XML. -->
+<upd:Update xmlns:upd="http://schemas.microsoft.com/msus/2002/12/Update"><upd:UpdateIdentity UpdateID="0FA1201D-4330-4FA8-8AE9-B877473B6441" RevisionNumber="100" />
+<upd:Properties DefaultPropertiesLanguage="en" IsPublic="true" UpdateType="Category" Handler="http://schemas.microsoft.com/msus/2002/12/UpdateHandlers/Category" />
+<upd:LocalizedPropertiesCollection><upd:LocalizedProperties><upd:Language>en</upd:Language><upd:Title>Security Updates</upd:Title></upd:LocalizedProperties><upd:LocalizedProperties><upd:Language>zh-cn</upd:Language><upd:Title>安全更新程序</upd:Title></upd:LocalizedProperties></upd:LocalizedPropertiesCollection>
+<upd:HandlerSpecificData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:cat="http://schemas.microsoft.com/msus/2002/12/UpdateHandlers/Category" xsi:type="cat:Category"><cat:CategoryInformation CategoryType="UpdateClassification" DisplayOrder="2" /></upd:HandlerSpecificData></upd:Update>

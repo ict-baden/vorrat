@@ -1,0 +1,23 @@
+{
+  "event.approvals.rolloutFinished": "部署“{name}”已完成",
+  "event.approvals.rolloutHandled": "已有人处理暂停的部署“{name}”",
+  "event.approvals.rolloutPaused": "部署“{name}”已自动暂停：{failed, number} 台计算机出错，允许 {max, number} 台",
+  "event.approvals.rolloutStalled": "部署“{name}”未继续：{computers, number} 台计算机中有 {installed, number} 台已安装，需要 {percent, number}%{unconfirmed, plural, =0 {} other {。另有 # 台计算机尚未有人分配，不计入}}",
+  "event.approvals.transferConflict": "{sender} 已拒绝或撤回 {count, plural, other {# 个更新}}，但此处仍处于批准状态：{updates}",
+  "event.computers.duplicate": "“{name}”和“{other}”使用相同的标识，其中一台可能是克隆的。",
+  "event.computers.duplicateResolved": "“{name}”的标识不再被第二台计算机使用",
+  "event.computers.tooManyNew": "一小时内有超过 {max, number} 台新计算机报到，暂时拒绝更多计算机。",
+  "event.computers.tooManyNewFrom": "一小时内有超过 {max, number} 台新计算机从 {address} 报到，暂时拒绝来自该地址的更多计算机。",
+  "event.content.diskFull": "更新文件需要 {needed, number} GB，但仅剩 {free, number} GB。下载已暂停。",
+  "event.content.failed": "无法下载更新文件 {file}",
+  "event.content.recovered": "更新文件已恢复下载",
+  "event.serving.scanFailed": "{computer} 无法搜索更新（错误 {error}）",
+  "event.serving.updateFailed": "无法在 {computer} 上安装“{title}”（错误 {error}）。出现相同错误的其他计算机列在该更新中。",
+  "event.sync.failed": "与 Microsoft 同步失败",
+  "event.sync.newUpdates": "来自 Microsoft 的 {count, plural, other {# 个新更新}}",
+  "event.sync.recovered": "与 Microsoft 的同步已恢复",
+  "event.task.failed": "任务“{task}”失败",
+  "event.task.recovered": "任务“{task}”已恢复正常",
+  "event.transfer.imported": "已导入来自“{sender}”的更新包 {counter}：{count, plural, other {# 个新更新}}",
+  "event.transfer.rejected": "更新包 {file} 被拒绝"
+}

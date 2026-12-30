@@ -1,0 +1,4 @@
+{
+  "catalog.notice.unpublished": "A sync or the import of a package was interrupted. Rules and new waves of rollouts wait until the sync has finished or the package has been imported again.",
+  "catalog.numbersExhausted": "This server has used up all numbers for updates. Please contact support."
+}

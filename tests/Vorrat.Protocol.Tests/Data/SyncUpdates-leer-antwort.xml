@@ -1,0 +1,15 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <s:Body>
+    <SyncUpdatesResponse xmlns="http://www.microsoft.com/SoftwareDistribution/Server/ClientWebService">
+      <SyncUpdatesResult>
+        <NewUpdates />
+        <Truncated>false</Truncated>
+        <NewCookie>
+          <Expiration>2027-01-04T13:02:40.5254629+00:00</Expiration>
+          <EncryptedData>AAAAAAAAAAAAAAAA</EncryptedData>
+        </NewCookie>
+        <DriverSyncNotNeeded>false</DriverSyncNotNeeded>
+      </SyncUpdatesResult>
+    </SyncUpdatesResponse>
+  </s:Body>
+</s:Envelope>

@@ -1,0 +1,23 @@
+{
+  "event.approvals.rolloutFinished": "La distribución «{name}» ha finalizado",
+  "event.approvals.rolloutHandled": "Alguien se ha ocupado de la distribución en pausa «{name}»",
+  "event.approvals.rolloutPaused": "La distribución «{name}» se ha detenido sola: {failed, number} equipos con errores, se permiten {max, number}",
+  "event.approvals.rolloutStalled": "La distribución «{name}» no continúa: {installed, number} de {computers, number} equipos han instalado, se necesita el {percent, number} %{unconfirmed, plural, =0 {} one {. # equipo no cuenta porque nadie lo ha asignado aún} other {. # equipos no cuentan porque nadie los ha asignado aún}}",
+  "event.approvals.transferConflict": "{sender} ha rechazado o retirado {count, plural, one {# actualización que sigue aprobada} other {# actualizaciones que siguen aprobadas}} aquí: {updates}",
+  "event.computers.duplicate": "«{name}» y «{other}» se comunican con el mismo identificador. Probablemente uno de ellos es un clon.",
+  "event.computers.duplicateResolved": "Ningún otro equipo usa ya el identificador de «{name}»",
+  "event.computers.tooManyNew": "Más de {max, number} equipos nuevos se han comunicado en una hora. Por ahora se rechazan los siguientes.",
+  "event.computers.tooManyNewFrom": "Más de {max, number} equipos nuevos se han comunicado desde {address} en una hora. Por ahora se rechazan los siguientes de allí.",
+  "event.content.diskFull": "Los archivos de actualización necesitan {needed, number} GB y solo hay {free, number} GB libres. Las descargas están en pausa.",
+  "event.content.failed": "No se ha podido descargar el archivo de actualización {file}",
+  "event.content.recovered": "Los archivos de actualización se descargan de nuevo",
+  "event.serving.scanFailed": "{computer} no pudo buscar actualizaciones (error {error})",
+  "event.serving.updateFailed": "«{title}» no se pudo instalar en {computer} (error {error}). Los demás equipos con el mismo error aparecen en la actualización.",
+  "event.sync.failed": "La sincronización con Microsoft ha fallado",
+  "event.sync.newUpdates": "{count, plural, one {# actualización nueva} other {# actualizaciones nuevas}} de Microsoft",
+  "event.sync.recovered": "La sincronización con Microsoft vuelve a funcionar",
+  "event.task.failed": "La tarea «{task}» ha fallado",
+  "event.task.recovered": "La tarea «{task}» vuelve a funcionar",
+  "event.transfer.imported": "Paquete {counter} de «{sender}» importado: {count, plural, one {# actualización nueva} other {# actualizaciones nuevas}}",
+  "event.transfer.rejected": "Se ha rechazado el paquete {file}"
+}

@@ -1,0 +1,5 @@
+<!-- SPDX-License-Identifier: MIT. Erfundenes Beispiel in der Form von Microsofts Update-XML. -->
+<upd:Update xmlns:upd="http://schemas.microsoft.com/msus/2002/12/Update"><upd:UpdateIdentity UpdateID="10000000-0000-4000-8000-000000000009" RevisionNumber="100" />
+<upd:Properties UpdateType="Software" DefaultPropertiesLanguage="en" Handler="http://schemas.microsoft.com/msus/2002/12/UpdateHandlers/WindowsSetup"><upd:SecuredFragment>FileUrl</upd:SecuredFragment><upd:SecuredFragment>FileDecryption</upd:SecuredFragment></upd:Properties>
+<upd:LocalizedPropertiesCollection><upd:LocalizedProperties><upd:Language>en</upd:Language><upd:Title>Feature update</upd:Title></upd:LocalizedProperties></upd:LocalizedPropertiesCollection>
+<upd:Files><upd:File Digest="qZk+NkcGgWq6PiVxeFDCbJzQ2J0=" DigestAlgorithm="SHA1" FileName="feature.esd" Size="4000000000" Modified="2026-01-13T18:00:00Z" IsEncrypted="true" /></upd:Files></upd:Update>

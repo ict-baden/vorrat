@@ -1,0 +1,1 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><GetAuthorizationCookie xmlns="http://www.microsoft.com/SoftwareDistribution/Server/SimpleAuthWebService"><clientId>a0000000-0000-4000-8000-000000000001</clientId><dnsName>PC-01</dnsName></GetAuthorizationCookie></s:Body></s:Envelope>

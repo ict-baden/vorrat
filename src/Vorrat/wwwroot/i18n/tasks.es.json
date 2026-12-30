@@ -1,0 +1,21 @@
+{
+  "tasks.approvals.advance": "Avanzar las distribuciones y aplicar las reglas de aprobación",
+  "tasks.approvals.cleanup": "Eliminar notas obsoletas sobre aprobaciones",
+  "tasks.audit.verify": "Comprobar el registro de auditoría",
+  "tasks.catalog.cleanup": "Eliminar actualizaciones retiradas",
+  "tasks.computers.cleanup": "Limpiar equipos y su historial",
+  "tasks.content.check": "Comprobar los archivos de actualización",
+  "tasks.content.cleanup": "Eliminar archivos de actualización sin uso",
+  "tasks.data.content.cleanup": "Eliminar contenido que ya no se usa",
+  "tasks.data.optimize": "Optimizar la base de datos",
+  "tasks.operations.alerts.watch": "Vigilar el espacio de almacenamiento",
+  "tasks.operations.attempts.cleanup": "Eliminar anotaciones sobre trabajos interrumpidos",
+  "tasks.operations.backup": "Hacer copia de la base de datos",
+  "tasks.operations.messages.cleanup": "Eliminar eventos, alertas y correos antiguos",
+  "tasks.operations.notices.cleanup": "Eliminar avisos antiguos",
+  "tasks.reports.standings": "Registrar la situación de los equipos",
+  "tasks.security.accounts.inactive": "Bloquear cuentas no utilizadas",
+  "tasks.security.directory.sync": "Comparar cuentas con directorios",
+  "tasks.security.sessions.cleanup": "Eliminar sesiones caducadas",
+  "tasks.transfer.cleanup": "Eliminar cargas de paquetes abandonadas"
+}

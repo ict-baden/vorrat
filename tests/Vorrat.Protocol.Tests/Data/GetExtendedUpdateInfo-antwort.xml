@@ -1,0 +1,24 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <s:Body>
+    <GetExtendedUpdateInfoResponse xmlns="http://www.microsoft.com/SoftwareDistribution/Server/ClientWebService">
+      <GetExtendedUpdateInfoResult>
+        <Updates>
+          <Update>
+            <ID>5084</ID>
+            <Xml>&lt;ExtendedProperties DefaultPropertiesLanguage="en" Handler="http://schemas.microsoft.com/msus/2002/12/UpdateHandlers/CommandLineInstallation" MaxDownloadSize="4139432" MinDownloadSize="0"&gt;&lt;InstallationBehavior Impact="Minor" /&gt;&lt;/ExtendedProperties&gt;&lt;Files&gt;&lt;File Digest="Z5jR6fyUZXPRTmMFgjbDcbEctXQ=" DigestAlgorithm="SHA1" FileName="AM_Delta_Patch_1.469.11.0.exe" Size="4139432" Modified="2026-12-30T10:14:51Z"&gt;&lt;AdditionalDigest Algorithm="SHA256"&gt;iQJCClVuN6nLXDGFqU4OGIUTe9/5iSIG2HV4ETFBQKc=&lt;/AdditionalDigest&gt;&lt;/File&gt;&lt;/Files&gt;&lt;HandlerSpecificData type="cmd:CommandLineInstallation"&gt;&lt;InstallCommand Program="AM_Delta_Patch_1.469.11.0.exe" Arguments="WD /q"&gt;&lt;ReturnCode Code="0" Result="Succeeded" /&gt;&lt;/InstallCommand&gt;&lt;/HandlerSpecificData&gt;</Xml>
+          </Update>
+          <Update>
+            <ID>5084</ID>
+            <Xml>&lt;LocalizedProperties&gt;&lt;Language&gt;en&lt;/Language&gt;&lt;Title&gt;Full Deltas 1.469.40.0 (patch from 1.469.11.0) for Defender amd64fre [Ring0, Ring1, Ring2, Ring3, Ring4, Broad, Delayed]&lt;/Title&gt;&lt;/LocalizedProperties&gt;</Xml>
+          </Update>
+        </Updates>
+        <FileLocations>
+          <FileLocation>
+            <FileDigest>Z5jR6fyUZXPRTmMFgjbDcbEctXQ=</FileDigest>
+            <Url>http://updates.example:8530/microsoftupdate/content/6798d1e9fc946573d14e63058236c371b11cb574</Url>
+          </FileLocation>
+        </FileLocations>
+      </GetExtendedUpdateInfoResult>
+    </GetExtendedUpdateInfoResponse>
+  </s:Body>
+</s:Envelope>

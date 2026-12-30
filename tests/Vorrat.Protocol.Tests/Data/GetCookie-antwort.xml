@@ -1,0 +1,10 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <s:Body>
+    <GetCookieResponse xmlns="http://www.microsoft.com/SoftwareDistribution/Server/ClientWebService">
+      <GetCookieResult>
+        <Expiration>2027-01-04T13:02:39.0001415+00:00</Expiration>
+        <EncryptedData>AAAAAAAAAAAAAAAA</EncryptedData>
+      </GetCookieResult>
+    </GetCookieResponse>
+  </s:Body>
+</s:Envelope>

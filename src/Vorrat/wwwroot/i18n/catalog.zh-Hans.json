@@ -1,0 +1,4 @@
+{
+  "catalog.notice.unpublished": "同步或数据包导入被中断。规则和新的分发批次将等待，直到同步完成或重新导入该数据包。",
+  "catalog.numbersExhausted": "此服务器的更新编号已用尽。请联系技术支持。"
+}

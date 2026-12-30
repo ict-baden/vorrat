@@ -1,0 +1,5 @@
+<!-- SPDX-License-Identifier: MIT. Erfundenes Beispiel in der Form von Microsofts Update-XML. -->
+<upd:Update xmlns:upd="http://schemas.microsoft.com/msus/2002/12/Update" xmlns:bar="http://schemas.microsoft.com/msus/2002/12/BaseApplicabilityRules" xmlns:lar="http://schemas.microsoft.com/msus/2002/12/LogicalApplicabilityRules"><upd:UpdateIdentity UpdateID="10000000-0000-4000-8000-000000000003" RevisionNumber="100" />
+<upd:Properties UpdateType="Detectoid" DetectoidType="Architecture" ExplicitlyDeployable="false" DefaultPropertiesLanguage="en" />
+<upd:LocalizedPropertiesCollection><upd:LocalizedProperties><upd:Language>en</upd:Language><upd:Title>Example OS x64</upd:Title></upd:LocalizedProperties></upd:LocalizedPropertiesCollection>
+<upd:ApplicabilityRules><upd:IsInstalled><lar:And><bar:Processor Architecture="9" /><lar:Not><bar:RegKeyExists Key="HKEY_LOCAL_MACHINE" Subkey="SOFTWARE\Example" /></lar:Not></lar:And></upd:IsInstalled></upd:ApplicabilityRules></upd:Update>

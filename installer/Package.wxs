@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<!--
+  MSI von Vorrat: Programm nach %ProgramFiles%\ICT Baden\Vorrat, Windows-Dienst, Startmenü-Eintrag und Firewallregel.
+
+  Den Dienst richtet das Programm selbst ein („vorrat service install“). So gibt es das eigene Konto NT SERVICE\ictbaden-vorrat, den verzögerten
+  Start, den Neustart nach Fehlern und vor allem die engen Rechte des Datenordners nur an einer Stelle: src/Vorrat.Core/Hosting/ServiceSetup.cs.
+
+    neu            Dateien ablegen, „service install“; scheitert etwas, nimmt „service uninstall“ es zurück
+    Aktualisierung Dienst anhalten, Dateien tauschen, Dienst starten. Der Eintrag des Dienstes bleibt, mit allem, was jemand daran geändert hat
+    Reparatur      wie Aktualisierung; fehlt der Dienst, wird er neu eingerichtet
+    Entfernen      Dienst anhalten, Dateien entfernen, zuletzt den Eintrag des Dienstes löschen. Der Datenordner bleibt immer
+
+  Eigenschaften für die Befehlszeile: DATAFOLDER (Datenordner, nur beim ersten Mal), INSTALLFOLDER, ADDLOCAL=Main (ohne Firewallregel).
+  Der UpgradeCode und die Guid der Komponenten ändern sich nie mehr.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:fire="http://wixtoolset.org/schemas/v4/wxs/firewall"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Name="Vorrat"
+           Manufacturer="ICT Baden GmbH"
+           Version="$(ProductVersion)"
+           UpgradeCode="ce36a102-1b41-4361-be15-c646ea4c669b"
+           Scope="perMachine"
+           Compressed="yes">
+
+    <SummaryInformation Description="Vorrat - update server for Windows computers" />
+
+    <!-- AllowSameVersionUpgrades: Windows Installer kennt keine Vorabversionen, 1.1.0-rc1 und 1.1.0 sind für ihn gleich.
+         afterInstallInitialize: Das alte Programm verschwindet innerhalb des Vorgangs. Geht danach etwas schief, kommt es zurück. -->
+    <MajorUpgrade Schedule="afterInstallInitialize" AllowSameVersionUpgrades="yes"
+                  DowngradeErrorMessage="A newer version of Vorrat is already installed. An older one cannot read its database." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="Vorrat.ico" SourceFile="$(AssetsDir)vorrat.ico" />
+    <Property Id="ARPPRODUCTICON" Value="Vorrat.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/ict-baden/vorrat" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/ict-baden/vorrat/blob/main/SUPPORT.md" />
+    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/ict-baden/vorrat/releases/latest" />
+
+    <!-- Nie von selbst neu starten; wird es ausnahmsweise nötig, meldet msiexec 3010 -->
+    <Property Id="REBOOT" Value="ReallySuppress" />
+
+    <Property Id="WINDOWSBUILD" Secure="yes">
+      <RegistrySearch Id="FindBuild" Root="HKLM" Key="SOFTWARE\Microsoft\Windows NT\CurrentVersion" Name="CurrentBuildNumber" Type="raw" />
+    </Property>
+    <Launch Condition="Installed OR WINDOWSBUILD &gt;= 17763" Message="Vorrat needs Windows Server 2019, Windows 10 version 1809 or newer." />
+
+    <!-- Datenordner; leer = Vorgabe des Programms, %ProgramData%\ICT-Baden\Vorrat -->
+    <Property Id="DATAFOLDER" Secure="yes" />
+    <Launch Condition="NOT (DATAFOLDER &gt;&gt; &quot;\&quot;)" Message="Please give DATAFOLDER without a backslash at the end." />
+
+    <!-- Wohin eine frühere Fassung das Programm gelegt hat: Wer den Ordner einmal gewählt hat, muss ihn bei der Aktualisierung nicht noch einmal nennen -->
+    <Property Id="INSTALLFOLDER" Secure="yes" />
+    <Property Id="PREVIOUSFOLDER" Secure="yes">
+      <RegistrySearch Id="FindFolder" Root="HKLM" Key="SOFTWARE\ICT-Baden\Vorrat" Name="InstallFolder" Type="raw" />
+    </Property>
+    <SetProperty Action="KeepInstallFolder" Id="INSTALLFOLDER" Value="[PREVIOUSFOLDER]" After="AppSearch" Sequence="first"
+                 Condition="PREVIOUSFOLDER AND NOT INSTALLFOLDER" />
+
+    <!-- Gibt es den Dienst schon? Sein Aufruf nennt das Programm, zu dem er gehört. -->
+    <Property Id="EXISTINGSERVICE" Secure="yes">
+      <RegistrySearch Id="FindService" Root="HKLM" Key="SYSTEM\CurrentControlSet\Services\ictbaden-vorrat" Name="ImagePath" Type="raw" />
+    </Property>
+    <CustomAction Id="ForeignService" Error="There already is a Vorrat service that was set up by hand from another folder. Remove it there as Administrator with 'vorrat service uninstall' (this keeps the data), then start this installation again. If it used a data folder of its own, name it: msiexec /i vorrat-win-x64.msi DATAFOLDER=&quot;D:\Vorrat&quot;" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="COMPANYFOLDER" Name="ICT Baden">
+        <Directory Id="INSTALLFOLDER" Name="Vorrat" />
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="Vorrat server" Description="The program, its Windows service and the entry in the start menu." Level="1"
+             ConfigurableDirectory="INSTALLFOLDER" AllowAbsent="no" AllowAdvertise="no" Display="expand">
+      <Files Include="$(ProgramDir)**" Directory="INSTALLFOLDER">
+        <Exclude Files="$(ProgramDir)**.pdb" />
+      </Files>
+
+      <Component Id="Service" Directory="INSTALLFOLDER" Guid="87bfa6fc-90ab-4bff-a801-096db137f16d">
+        <RegistryValue Root="HKLM" Key="SOFTWARE\ICT-Baden\Vorrat" Name="InstallFolder" Type="string" Value="[INSTALLFOLDER]" KeyPath="yes" />
+        <!-- Vor dem Tausch der Dateien anhalten. Das Starten steht unten: Ein abgeschalteter Dienst ließe sonst die ganze Aktualisierung scheitern. -->
+        <ServiceControl Id="StopService" Name="ictbaden-vorrat" Stop="both" Wait="yes" />
+      </Component>
+
+      <Component Id="StartMenu" Directory="ProgramMenuFolder" Guid="e00670ad-cbcc-453f-a20e-00fce595c649">
+        <!-- Eine Verknüpfung auf eine Adresse ist eine kleine INI-Datei; so schreibt und entfernt sie Windows Installer selbst -->
+        <IniFile Id="ShortcutUrl" Directory="ProgramMenuFolder" Action="createLine" Name="Vorrat.url" Section="InternetShortcut" Key="URL" Value="http://127.0.0.1:9330/" />
+        <IniFile Id="ShortcutIcon" Directory="ProgramMenuFolder" Action="createLine" Name="Vorrat.url" Section="InternetShortcut" Key="IconFile" Value="[INSTALLFOLDER]vorrat.exe" />
+        <IniFile Id="ShortcutIconIndex" Directory="ProgramMenuFolder" Action="createLine" Name="Vorrat.url" Section="InternetShortcut" Key="IconIndex" Value="0" />
+        <RemoveFile Id="RemoveShortcut" Directory="ProgramMenuFolder" Name="Vorrat.url" On="uninstall" />
+        <RegistryValue Root="HKLM" Key="SOFTWARE\ICT-Baden\Vorrat" Name="StartMenu" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+
+      <Feature Id="Firewall" Title="Firewall rule for the Windows computers" Level="1" AllowAdvertise="no"
+               Description="Lets the computers of the network reach this server on TCP port 8531 to fetch their updates. The management stays closed.">
+        <Component Id="FirewallRule" Directory="INSTALLFOLDER" Guid="5810dcf0-5cb2-4354-bc1f-645e8cbfe9a1">
+          <!-- IgnoreFailure: Auf manchen Servern ist der Firewall-Dienst abgeschaltet -->
+          <fire:FirewallException Id="WindowsAccess" Name="Vorrat: Windows access (TCP 8531)" Description="Windows computers fetch their updates from Vorrat."
+                                  Program="[INSTALLFOLDER]vorrat.exe" Port="8531" Protocol="tcp" Profile="all" Scope="any" IgnoreFailure="yes" />
+          <RegistryValue Root="HKLM" Key="SOFTWARE\ICT-Baden\Vorrat" Name="FirewallRule" Type="integer" Value="1" KeyPath="yes" />
+        </Component>
+      </Feature>
+    </Feature>
+
+    <!-- „service install“ legt den Datenordner mit engen Rechten an, richtet den Dienst ein und startet ihn -->
+    <SetProperty Action="ServiceDefaultFolder" Id="InstallService" Value="&quot;[INSTALLFOLDER]vorrat.exe&quot; service install"
+                 Before="InstallService" Sequence="execute" Condition="NOT DATAFOLDER" />
+    <SetProperty Action="ServiceOwnFolder" Id="InstallService" Value="&quot;[INSTALLFOLDER]vorrat.exe&quot; service install --data &quot;[DATAFOLDER]&quot;"
+                 Before="InstallService" Sequence="execute" Condition="DATAFOLDER" />
+    <CustomAction Id="InstallService" BinaryRef="Wix4UtilCA_X64" DllEntry="WixQuietExec" Execute="deferred" Impersonate="no" Return="check" />
+    <SetProperty Id="UndoInstallService" Value="&quot;[INSTALLFOLDER]vorrat.exe&quot; service uninstall" Before="UndoInstallService" Sequence="execute" />
+    <CustomAction Id="UndoInstallService" BinaryRef="Wix4UtilCA_X64" DllEntry="WixQuietExec" Execute="rollback" Impersonate="no" Return="ignore" />
+    <!-- Nach einer Aktualisierung; ist der Dienst abgeschaltet, bleibt er es -->
+    <SetProperty Id="StartService" Value="&quot;[System64Folder]sc.exe&quot; start ictbaden-vorrat" Before="StartService" Sequence="execute" />
+    <CustomAction Id="StartService" BinaryRef="Wix4UtilCA_X64" DllEntry="WixQuietExec" Execute="deferred" Impersonate="no" Return="ignore" />
+    <!-- Erst wenn alles andere gelungen ist: Bricht das Entfernen ab, sind Programm und Dienst wieder da -->
+    <SetProperty Id="DeleteService" Value="&quot;[System64Folder]sc.exe&quot; delete ictbaden-vorrat" Before="DeleteService" Sequence="execute" />
+    <CustomAction Id="DeleteService" BinaryRef="Wix4UtilCA_X64" DllEntry="WixQuietExec" Execute="commit" Impersonate="no" Return="ignore" />
+
+    <InstallExecuteSequence>
+      <Custom Action="ForeignService" After="CostFinalize" Condition="EXISTINGSERVICE AND NOT (EXISTINGSERVICE ~&gt;&lt; INSTALLFOLDER) AND NOT REMOVE" />
+      <Custom Action="UndoInstallService" After="InstallFiles" Condition="NOT EXISTINGSERVICE AND NOT (REMOVE = &quot;ALL&quot;)" />
+      <Custom Action="InstallService" After="UndoInstallService" Condition="NOT EXISTINGSERVICE AND NOT (REMOVE = &quot;ALL&quot;)" />
+      <Custom Action="StartService" After="StartServices" Condition="EXISTINGSERVICE AND NOT (REMOVE = &quot;ALL&quot;)" />
+      <Custom Action="DeleteService" Before="InstallFinalize" Condition="REMOVE = &quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+    </InstallExecuteSequence>
+
+    <!-- Oberfläche: Lizenz, Auswahl der Firewallregel und des Ordners, am Ende der Weg zum Einrichtungscode -->
+    <ui:WixUI Id="WixUI_FeatureTree" />
+    <WixVariable Id="WixUILicenseRtf" Value="$(ProjectDir)license.rtf" />
+    <SetProperty Action="ShowNextSteps" Id="WIXUI_EXITDIALOGOPTIONALTEXT" After="CostFinalize" Sequence="ui" Condition="NOT Installed"
+                 Value="Vorrat is running. Open it from the start menu. At the first start it asks for a setup code; an administrator finds it in the data folder, usually [CommonAppDataFolder]ICT-Baden\Vorrat\einrichtungscode.txt" />
+  </Package>
+</Wix>

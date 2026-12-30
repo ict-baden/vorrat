@@ -1,0 +1,21 @@
+{
+  "tasks.approvals.advance": "推进部署并应用批准规则",
+  "tasks.approvals.cleanup": "删除过期的批准备注",
+  "tasks.audit.verify": "验证审计日志",
+  "tasks.catalog.cleanup": "移除已撤回的更新",
+  "tasks.computers.cleanup": "清理计算机及其历史记录",
+  "tasks.content.check": "检查更新文件",
+  "tasks.content.cleanup": "删除未使用的更新文件",
+  "tasks.data.content.cleanup": "清除不再使用的内容",
+  "tasks.data.optimize": "优化数据库",
+  "tasks.operations.alerts.watch": "监控存储空间",
+  "tasks.operations.attempts.cleanup": "移除中断工作的记录",
+  "tasks.operations.backup": "备份数据库",
+  "tasks.operations.messages.cleanup": "删除旧的事件、警报和电子邮件",
+  "tasks.operations.notices.cleanup": "移除过期提示",
+  "tasks.reports.standings": "记录计算机的更新状况",
+  "tasks.security.accounts.inactive": "锁定未使用的账户",
+  "tasks.security.directory.sync": "将账户与目录比对",
+  "tasks.security.sessions.cleanup": "移除过期会话",
+  "tasks.transfer.cleanup": "清除未完成的更新包上传"
+}

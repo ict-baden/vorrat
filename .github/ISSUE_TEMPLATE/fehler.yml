@@ -1,0 +1,59 @@
+# SPDX-License-Identifier: MIT
+name: Bug report
+description: Something does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Please do not paste passwords, internal host names, IP addresses or customer data – this issue is public.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: From the About page or `--version`.
+      placeholder: 0.9.0
+    validations:
+      required: true
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options: [Windows (zip), Linux (tar.gz), Container, From source]
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Operating system
+      placeholder: Windows Server 2025, Ubuntu 24.04, Docker
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Updates and approval, Computers, Synchronisation with Microsoft, Transfer between networks, Reports, Users and sign-in, Installation and operation, Other]
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. …
+        2. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual result
+    validations:
+      required: true
+  - type: textarea
+    id: computer
+    attributes:
+      label: Windows computer (if relevant)
+      description: Version of Windows and the error code shown under Windows Update.
+  - type: textarea
+    id: log
+    attributes:
+      label: Message or excerpt from the log (anonymised)
+      render: text

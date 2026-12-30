@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 32 32">
+  <!-- App-Icon von Vorrat: Raster 32×32, Fläche 28×28 ab (2,2), Eckenradius 7, Verlauf von oben nach unten #12B3A6 → #0B6E8F,
+       weißes Symbol: eine Lagerkiste mit Fachboden, in die ein Pfeil zeigt. Strichstärke 2,3, runde Enden, drei Formen.
+       docs/assets/logo.svg und src/Vorrat/wwwroot/favicon.svg sind gleich; appIcon() in ui/icons.js zeichnet dasselbe. -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12B3A6"/>
+      <stop offset="1" stop-color="#0B6E8F"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="28" height="28" rx="7" fill="url(#g)"/>
+  <g fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 12.5v9.3a2.4 2.4 0 0 0 2.4 2.4h13.2a2.4 2.4 0 0 0 2.4-2.4v-9.3"/>
+    <path d="M7 18.6h18"/>
+    <path d="M16 6.8v7.4M12.8 11.2l3.2 3.2 3.2-3.2"/>
+  </g>
+</svg>

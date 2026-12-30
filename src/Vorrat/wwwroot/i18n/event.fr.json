@@ -1,0 +1,23 @@
+{
+  "event.approvals.rolloutFinished": "Le déploiement « {name} » est terminé",
+  "event.approvals.rolloutHandled": "Quelqu’un s’est occupé du déploiement en pause « {name} »",
+  "event.approvals.rolloutPaused": "Le déploiement « {name} » s’est arrêté de lui-même : {failed, number} ordinateurs en erreur, {max, number} autorisés",
+  "event.approvals.rolloutStalled": "Le déploiement « {name} » ne continue pas : {installed, number} ordinateurs sur {computers, number} ont installé, il faut {percent, number} %{unconfirmed, plural, =0 {} one {. # ordinateur ne compte pas, car personne ne l’a encore attribué} other {. # ordinateurs ne comptent pas, car personne ne les a encore attribués}}",
+  "event.approvals.transferConflict": "{sender} a refusé ou retiré {count, plural, one {# mise à jour encore approuvée} other {# mises à jour encore approuvées}} ici : {updates}",
+  "event.computers.duplicate": "« {name} » et « {other} » utilisent le même identifiant. L’un d’eux a sans doute été cloné.",
+  "event.computers.duplicateResolved": "L’identifiant de « {name} » n’est plus utilisé par un second ordinateur",
+  "event.computers.tooManyNew": "Plus de {max, number} nouveaux ordinateurs se sont annoncés en une heure. Les suivants sont refusés pour l’instant.",
+  "event.computers.tooManyNewFrom": "Plus de {max, number} nouveaux ordinateurs se sont annoncés depuis {address} en une heure. Les suivants venant de là sont refusés pour l’instant.",
+  "event.content.diskFull": "Les fichiers de mise à jour demandent {needed, number} Go, seuls {free, number} Go sont libres. Les téléchargements sont suspendus.",
+  "event.content.failed": "Le fichier de mise à jour {file} n’a pas pu être téléchargé",
+  "event.content.recovered": "Les fichiers de mise à jour sont de nouveau téléchargés",
+  "event.serving.scanFailed": "{computer} n’a pas pu rechercher de mises à jour (erreur {error})",
+  "event.serving.updateFailed": "« {title} » n’a pas pu être installée sur {computer} (erreur {error}). Les autres ordinateurs avec la même erreur figurent dans la mise à jour.",
+  "event.sync.failed": "La synchronisation avec Microsoft a échoué",
+  "event.sync.newUpdates": "{count, plural, one {# nouvelle mise à jour} other {# nouvelles mises à jour}} de Microsoft",
+  "event.sync.recovered": "La synchronisation avec Microsoft fonctionne à nouveau",
+  "event.task.failed": "La tâche « {task} » a échoué",
+  "event.task.recovered": "La tâche « {task} » fonctionne de nouveau",
+  "event.transfer.imported": "Paquet {counter} de « {sender} » importé : {count, plural, one {# nouvelle mise à jour} other {# nouvelles mises à jour}}",
+  "event.transfer.rejected": "Le paquet {file} a été refusé"
+}

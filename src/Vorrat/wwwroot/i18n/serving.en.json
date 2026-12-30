@@ -1,0 +1,3 @@
+{
+  "serving.notice.refused": "{count, plural, one {# new computer was} other {# new computers were}} refused because too many reported within an hour. They try again by themselves. If you are connecting many computers at the moment, raise the limit in the settings."
+}

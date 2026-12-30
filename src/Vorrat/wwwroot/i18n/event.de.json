@@ -1,0 +1,23 @@
+{
+  "event.approvals.rolloutFinished": "Die Verteilung „{name}“ ist abgeschlossen",
+  "event.approvals.rolloutHandled": "Jemand hat sich um die angehaltene Verteilung „{name}“ gekümmert",
+  "event.approvals.rolloutPaused": "Die Verteilung „{name}“ hat sich selbst angehalten: {failed, number} Rechner mit Fehlern, erlaubt sind {max, number}",
+  "event.approvals.rolloutStalled": "Die Verteilung „{name}“ geht nicht weiter: {installed, number} von {computers, number} Rechnern haben installiert, nötig sind {percent, number} %{unconfirmed, plural, =0 {} one {. # Rechner zählt nicht mit, weil ihn noch niemand zugeordnet hat} other {. # Rechner zählen nicht mit, weil sie noch niemand zugeordnet hat}}",
+  "event.approvals.transferConflict": "{sender} hat {count, plural, one {# Update} other {# Updates}} abgelehnt oder zurückgenommen, {count, plural, one {das} other {die}} hier noch freigegeben {count, plural, one {ist} other {sind}}: {updates}",
+  "event.computers.duplicate": "„{name}“ und „{other}“ melden sich mit derselben Kennung. Wahrscheinlich wurde einer davon geklont.",
+  "event.computers.duplicateResolved": "Die Kennung von „{name}“ benutzt kein zweiter Rechner mehr",
+  "event.computers.tooManyNew": "In einer Stunde haben sich mehr als {max, number} neue Rechner gemeldet. Weitere werden vorerst abgewiesen.",
+  "event.computers.tooManyNewFrom": "Von {address} haben sich in einer Stunde mehr als {max, number} neue Rechner gemeldet. Weitere von dort werden vorerst abgewiesen.",
+  "event.content.diskFull": "Update-Dateien brauchen {needed, number} GB, frei sind nur {free, number} GB. Das Laden ruht.",
+  "event.content.failed": "Die Update-Datei {file} ließ sich nicht laden",
+  "event.content.recovered": "Update-Dateien werden wieder geladen",
+  "event.serving.scanFailed": "{computer} konnte nicht nach Updates suchen (Fehler {error})",
+  "event.serving.updateFailed": "„{title}“ ließ sich auf {computer} nicht installieren (Fehler {error}). Weitere Rechner mit demselben Fehler stehen beim Update.",
+  "event.sync.failed": "Der Abgleich mit Microsoft ist gescheitert",
+  "event.sync.newUpdates": "{count, plural, one {# neues Update} other {# neue Updates}} von Microsoft",
+  "event.sync.recovered": "Der Abgleich mit Microsoft gelingt wieder",
+  "event.task.failed": "Die Aufgabe „{task}“ ist gescheitert",
+  "event.task.recovered": "Die Aufgabe „{task}“ läuft wieder",
+  "event.transfer.imported": "Paket {counter} von „{sender}“ eingelesen: {count, plural, one {# neues Update} other {# neue Updates}}",
+  "event.transfer.rejected": "Das Paket {file} wurde abgewiesen"
+}

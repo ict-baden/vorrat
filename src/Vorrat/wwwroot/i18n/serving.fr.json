@@ -1,0 +1,3 @@
+{
+  "serving.notice.refused": "{count, plural, one {# nouvel ordinateur a été refusé} other {# nouveaux ordinateurs ont été refusés}} car trop d’ordinateurs se sont présentés en une heure. Ils réessaieront d’eux-mêmes. Si vous connectez beaucoup d’ordinateurs en ce moment, augmentez la limite dans les paramètres."
+}

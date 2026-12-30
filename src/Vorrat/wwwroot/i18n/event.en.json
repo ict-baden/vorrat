@@ -1,0 +1,23 @@
+{
+  "event.approvals.rolloutFinished": "The rollout “{name}” is finished",
+  "event.approvals.rolloutHandled": "Somebody has taken care of the paused rollout “{name}”",
+  "event.approvals.rolloutPaused": "The rollout “{name}” has paused by itself: {failed, number} computers with errors, {max, number} are allowed",
+  "event.approvals.rolloutStalled": "The rollout “{name}” does not go on: {installed, number} of {computers, number} computers have installed, {percent, number} % are needed{unconfirmed, plural, =0 {} one {. # computer does not count because nobody has assigned it yet} other {. # computers do not count because nobody has assigned them yet}}",
+  "event.approvals.transferConflict": "{sender} has declined or withdrawn {count, plural, one {# update that is} other {# updates that are}} still approved here: {updates}",
+  "event.computers.duplicate": "“{name}” and “{other}” report with the same id. One of them was probably cloned.",
+  "event.computers.duplicateResolved": "The id of “{name}” is no longer used by a second computer",
+  "event.computers.tooManyNew": "More than {max, number} new computers reported within an hour. Further ones are refused for now.",
+  "event.computers.tooManyNewFrom": "More than {max, number} new computers reported from {address} within an hour. Further ones from there are refused for now.",
+  "event.content.diskFull": "Update files need {needed, number} GB, only {free, number} GB are free. Downloads are paused.",
+  "event.content.failed": "The update file {file} could not be downloaded",
+  "event.content.recovered": "Update files are being downloaded again",
+  "event.serving.scanFailed": "{computer} could not search for updates (error {error})",
+  "event.serving.updateFailed": "“{title}” could not be installed on {computer} (error {error}). Further computers with the same error are listed with the update.",
+  "event.sync.failed": "The sync with Microsoft failed",
+  "event.sync.newUpdates": "{count, plural, one {# new update} other {# new updates}} from Microsoft",
+  "event.sync.recovered": "The sync with Microsoft works again",
+  "event.task.failed": "The task “{task}” failed",
+  "event.task.recovered": "The task “{task}” works again",
+  "event.transfer.imported": "Package {counter} from “{sender}” imported: {count, plural, one {# new update} other {# new updates}}",
+  "event.transfer.rejected": "The package {file} was refused"
+}

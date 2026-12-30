@@ -1,0 +1,19 @@
+<!-- SPDX-License-Identifier: MIT -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Die Windows-Seite als reine Bibliothek: MS-WUSP lesen und schreiben, Fragmente, Ereignisse, Fehlertexte, Skripte. Kein Bezug auf andere Projekte. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Vorrat.Protocol</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Texts\*.json" LogicalName="Texts/%(Filename)%(Extension)" WithCulture="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Vorrat.Protocol.Tests" />
+  </ItemGroup>
+</Project>

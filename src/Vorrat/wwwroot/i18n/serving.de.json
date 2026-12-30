@@ -1,0 +1,3 @@
+{
+  "serving.notice.refused": "{count, plural, one {# neuer Rechner wurde} other {# neue Rechner wurden}} abgewiesen, weil sich innerhalb einer Stunde zu viele gemeldet haben. Sie versuchen es von selbst wieder. Wenn Sie gerade viele Rechner anbinden, erhöhen Sie die Grenze in den Einstellungen."
+}

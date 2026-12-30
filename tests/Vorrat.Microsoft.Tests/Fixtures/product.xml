@@ -1,0 +1,6 @@
+<!-- SPDX-License-Identifier: MIT. Erfundenes Beispiel in der Form von Microsofts Update-XML. -->
+<upd:Update xmlns:upd="http://schemas.microsoft.com/msus/2002/12/Update"><upd:UpdateIdentity UpdateID="10000000-0000-4000-8000-000000000002" RevisionNumber="102" />
+<upd:Properties UpdateType="Category" Handler="http://schemas.microsoft.com/msus/2002/12/UpdateHandlers/Category" DefaultPropertiesLanguage="en" CreationDate="2024-05-15T05:50:00Z"></upd:Properties>
+<upd:LocalizedPropertiesCollection><upd:LocalizedProperties><upd:Language>de</upd:Language><upd:Title>Beispiel-Betriebssystem</upd:Title></upd:LocalizedProperties><upd:LocalizedProperties><upd:Language>en</upd:Language><upd:Title>Example OS</upd:Title><upd:Description>Example OS, all editions</upd:Description></upd:LocalizedProperties></upd:LocalizedPropertiesCollection>
+<upd:Relationships><upd:Prerequisites><upd:UpdateIdentity UpdateID="10000000-0000-4000-8000-000000000001" /></upd:Prerequisites></upd:Relationships>
+<upd:HandlerSpecificData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:cat="http://schemas.microsoft.com/msus/2002/12/UpdateHandlers/Category" xsi:type="cat:Category"><cat:CategoryInformation CategoryType="Product" ProhibitsSubcategories="true" ExcludedByDefault="true" /></upd:HandlerSpecificData></upd:Update>

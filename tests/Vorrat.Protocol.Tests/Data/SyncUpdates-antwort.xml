@@ -1,0 +1,58 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <s:Body>
+    <SyncUpdatesResponse xmlns="http://www.microsoft.com/SoftwareDistribution/Server/ClientWebService">
+      <SyncUpdatesResult>
+        <NewUpdates>
+          <UpdateInfo>
+            <ID>2968</ID>
+            <Deployment>
+              <ID>15000</ID>
+              <Action>Evaluate</Action>
+              <IsAssigned>true</IsAssigned>
+              <LastChangeTime>2019-08-06</LastChangeTime>
+              <AutoSelect>0</AutoSelect>
+              <AutoDownload>0</AutoDownload>
+              <SupersedenceBehavior>0</SupersedenceBehavior>
+            </Deployment>
+            <IsLeaf>false</IsLeaf>
+            <Xml>&lt;UpdateIdentity UpdateID="56309036-4C77-4DD9-951A-99EE9C246A94" RevisionNumber="101" /&gt;&lt;Properties UpdateType="Category"&gt;&lt;/Properties&gt;&lt;ApplicabilityRules&gt;&lt;IsInstalled&gt;&lt;True /&gt;&lt;/IsInstalled&gt;&lt;/ApplicabilityRules&gt;</Xml>
+          </UpdateInfo>
+          <UpdateInfo>
+            <ID>3358</ID>
+            <Deployment>
+              <ID>15000</ID>
+              <Action>Evaluate</Action>
+              <IsAssigned>true</IsAssigned>
+              <LastChangeTime>2019-08-06</LastChangeTime>
+              <AutoSelect>0</AutoSelect>
+              <AutoDownload>0</AutoDownload>
+              <SupersedenceBehavior>0</SupersedenceBehavior>
+            </Deployment>
+            <IsLeaf>false</IsLeaf>
+            <Xml>&lt;UpdateIdentity UpdateID="03aa8476-15b7-4288-bf9b-286b31f99bd6" RevisionNumber="100" /&gt;&lt;Properties UpdateType="Detectoid" /&gt;&lt;Relationships /&gt;&lt;ApplicabilityRules&gt;&lt;IsInstalled&gt;&lt;And&gt;&lt;b.WindowsVersion Comparison="GreaterThanOrEqualTo" MajorVersion="10" MinorVersion="0" /&gt;&lt;b.WindowsVersion Comparison="GreaterThanOrEqualTo" BuildNumber="16000" /&gt;&lt;/And&gt;&lt;/IsInstalled&gt;&lt;/ApplicabilityRules&gt;</Xml>
+          </UpdateInfo>
+          <UpdateInfo>
+            <ID>4126</ID>
+            <Deployment>
+              <ID>15000</ID>
+              <Action>Evaluate</Action>
+              <IsAssigned>true</IsAssigned>
+              <LastChangeTime>2019-08-06</LastChangeTime>
+              <AutoSelect>0</AutoSelect>
+              <AutoDownload>0</AutoDownload>
+              <SupersedenceBehavior>0</SupersedenceBehavior>
+            </Deployment>
+            <IsLeaf>false</IsLeaf>
+            <Xml>&lt;UpdateIdentity UpdateID="0FA1201D-4330-4FA8-8AE9-B877473B6441" RevisionNumber="100" /&gt;&lt;Properties UpdateType="Category"&gt;&lt;/Properties&gt;&lt;ApplicabilityRules&gt;&lt;IsInstalled&gt;&lt;True /&gt;&lt;/IsInstalled&gt;&lt;/ApplicabilityRules&gt;</Xml>
+          </UpdateInfo>
+        </NewUpdates>
+        <Truncated>true</Truncated>
+        <NewCookie>
+          <Expiration>2027-01-04T13:02:40.3326181+00:00</Expiration>
+          <EncryptedData>AAAAAAAAAAAAAAAA</EncryptedData>
+        </NewCookie>
+        <DriverSyncNotNeeded>false</DriverSyncNotNeeded>
+      </SyncUpdatesResult>
+    </SyncUpdatesResponse>
+  </s:Body>
+</s:Envelope>

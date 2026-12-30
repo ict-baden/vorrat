@@ -1,0 +1,5 @@
+<!-- SPDX-License-Identifier: MIT. Erfundenes Beispiel in der Form von Microsofts Update-XML. -->
+<upd:Update xmlns:upd="http://schemas.microsoft.com/msus/2002/12/Update"><upd:UpdateIdentity UpdateID="10000000-0000-4000-8000-00000000000a" RevisionNumber="1" />
+<upd:Properties UpdateType="Driver" DefaultPropertiesLanguage="en" ExplicitlyDeployable="true" Handler="http://schemas.microsoft.com/msus/2002/12/UpdateHandlers/WindowsDriver" />
+<upd:LocalizedPropertiesCollection><upd:LocalizedProperties><upd:Language>en</upd:Language><upd:Title>Example - Net - 1.0.0.0</upd:Title></upd:LocalizedProperties></upd:LocalizedPropertiesCollection>
+<upd:Relationships><upd:Prerequisites><upd:AtLeastOne IsCategory="true"><upd:UpdateIdentity UpdateID="ebfc1fc5-71a4-4f7b-9aca-3b9a503104a0" /></upd:AtLeastOne></upd:Prerequisites></upd:Relationships></upd:Update>

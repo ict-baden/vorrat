@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: MIT
+# systemd-Einheit für Pakete; Programm in /opt/ictbaden/vorrat, Daten in /var/lib/ictbaden/vorrat.
+# „vorrat service install“ schreibt dieselbe Einheit unter demselben Namen, mit dem Pfad des Programms.
+# Einrichten: docs/installation.md. Eigene Werte (z. B. VORRAT_URLS) mit „systemctl edit ictbaden-vorrat“ ergänzen.
+[Unit]
+Description=Vorrat – Update-Server für Windows-Rechner
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+# Sicherung und Aktualisierung einer großen Datenbank dauern länger als die üblichen 90 Sekunden; ein Abbruch begänne nur wieder von vorn.
+TimeoutStartSec=infinity
+ExecStart=/opt/ictbaden/vorrat/vorrat --data /var/lib/ictbaden/vorrat
+DynamicUser=yes
+StateDirectory=ictbaden/vorrat
+StateDirectoryMode=0700
+Environment=DOTNET_BUNDLE_EXTRACT_BASE_DIR=%C/ictbaden-vorrat
+CacheDirectory=ictbaden-vorrat
+# Mit DynamicUser ist dieser Ordner sonst „noexec“: Eine dorthin entpackte Bibliothek ließe sich nicht laden, und das Programm bräche ab.
+ExecPaths=%C/ictbaden-vorrat
+# .NET verlangt für TLS ein Heimatverzeichnis. Ein dynamisches Konto hat keines; ohne diese Zeile bricht auf manchen Systemen jede Verbindung ab.
+Environment=HOME=%C/ictbaden-vorrat
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+RestrictSUIDSGID=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

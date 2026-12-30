@@ -1,0 +1,6 @@
+<!-- SPDX-License-Identifier: MIT. Erfundenes Beispiel in der Form von Microsofts Update-XML. -->
+<upd:Update xmlns:upd="http://schemas.microsoft.com/msus/2002/12/Update"><upd:UpdateIdentity UpdateID="10000000-0000-4000-8000-000000000006" RevisionNumber="100" />
+<upd:Properties UpdateType="Software" LegacyName="UUPv1" DefaultPropertiesLanguage="en" Handler="http://schemas.microsoft.com/msus/2016/01/UpdateHandlers/OSInstaller" OSUpgrade="swap" />
+<upd:LocalizedPropertiesCollection><upd:LocalizedProperties><upd:Language>en</upd:Language><upd:Title>all Child Revision for UpdateGuid:10000000-0000-4000-8000-000000000005</upd:Title></upd:LocalizedProperties></upd:LocalizedPropertiesCollection>
+<upd:Files><upd:File Digest="qZk+NkcGgWq6PiVxeFDCbJzQ2J0=" DigestAlgorithm="SHA1" FileName="Example.AggregatedMetadata.cab" Size="3120392" Modified="2026-01-13T18:00:00Z" PatchingType="SelfContained" PatchingTypePreferred="Metadata"><upd:AdditionalDigest Algorithm="SHA256">47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=</upd:AdditionalDigest></upd:File></upd:Files>
+<upd:HandlerSpecificData type="OSInstallerMetadata"><OSInstallData InitialModule="UpdateAgent.dll"><CompDB xmlns=""><Packages><Package ID="Example"><Payload><PayloadItem Path="a.cab" /></Payload></Package></Packages></CompDB></OSInstallData></upd:HandlerSpecificData></upd:Update>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vorrat Banner</title>
+<style>
+  /* SPDX-License-Identifier: MIT
+     README-Titelbild 1280×420 und Vorschaubild 1280×640 (Klasse „tall“), gerendert von banner.mjs. Das Bild rechts macht product-shots.mjs. */
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1280px; overflow: hidden; font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; }
+  .banner { position: relative; width: 1280px; height: 420px; overflow: hidden; color: #fff; background: radial-gradient(circle at 18% 20%, #ffffff26, transparent 42%), linear-gradient(135deg, #12b3a6, #0b6e8f 55%, #0a3d52); }
+  .dots { position: absolute; inset: 0; background-image: radial-gradient(#ffffff16 1px, transparent 1px); background-size: 22px 22px; mask-image: linear-gradient(90deg, #000 0%, transparent 60%); }
+  .text { position: absolute; left: 72px; top: 76px; width: 584px; }
+  .brand { display: flex; align-items: center; gap: 18px; }
+  .brand img { width: 76px; height: 76px; filter: drop-shadow(0 8px 20px #0005); }
+  h1 { font-size: 76px; font-weight: 700; letter-spacing: -1.5px; line-height: 1; }
+  .tag { margin-top: 20px; font-size: 29px; line-height: 1.2; font-weight: 600; opacity: .97; }
+  .sub { margin-top: 12px; font-size: 19px; line-height: 1.45; opacity: .87; font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+  .chips { margin-top: 24px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .chips span { white-space: nowrap; font: 600 13px "Segoe UI", system-ui, sans-serif; padding: 6px 12px; border-radius: 999px; background: #ffffff24; border: 1px solid #ffffff3a; }
+  .shot { position: absolute; right: -150px; top: 44px; width: 780px; border-radius: 14px; overflow: hidden; box-shadow: 0 40px 80px #0008, 0 0 0 1px #ffffff30; transform: perspective(1600px) rotateY(-16deg) rotateX(6deg) rotateZ(1deg); }
+  .shot img { display: block; width: 100%; }
+  .b { display: none; }
+  .tall .b { display: inline; }
+  .tall { height: 640px; }
+  .tall .text { top: 124px; width: 590px; }
+  .tall h1 { font-size: 88px; }
+  .tall .brand img { width: 92px; height: 92px; }
+  .tall .tag { font-size: 36px; margin-top: 28px; }
+  .tall .sub { font-size: 23px; margin-top: 18px; }
+  .tall .chips { margin-top: 28px; }
+  .tall .chips span { font-size: 15px; padding: 7px 12px; }
+  .tall .shot { top: 84px; right: -330px; width: 930px; }
+</style>
+</head>
+<body>
+  <div class="banner">
+    <div class="dots"></div>
+    <div class="text">
+      <div class="brand"><img src="../../docs/assets/logo.svg" alt=""><h1>Vorrat</h1></div>
+      <div class="tag">Windows updates, <br class="b">even without internet.</div>
+      <div class="sub">The self-hosted update server for plants, laboratories and isolated networks. Nothing to install on the computers.</div>
+      <div class="chips"><span>Rollouts in waves</span><span>Isolated networks</span><span>Maintenance windows</span><span>Windows &amp; Linux</span></div>
+    </div>
+    <div class="shot"><img src="../../docs/assets/screenshots/overview-light.png" alt=""></div>
+  </div>
+</body>
+</html>

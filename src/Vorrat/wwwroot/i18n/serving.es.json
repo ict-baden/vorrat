@@ -1,0 +1,3 @@
+{
+  "serving.notice.refused": "{count, plural, one {Se rechazó # equipo nuevo} other {Se rechazaron # equipos nuevos}} porque se presentaron demasiados en una hora. Lo intentarán de nuevo por sí solos. Si está conectando muchos equipos, aumente el límite en la configuración."
+}
