@@ -16,9 +16,8 @@ public sealed class FolderAccessTests
         if (!OperatingSystem.IsWindows()) return; // sonst zählen Besitzer und Modus, nicht die Vererbung
         using var folder = new TempFolder();
         var data = Path.Combine(folder.Path, "daten");
-        DataFolder.CreatePrivateFolder(data);
+        _ = new DataFolder(data);
         // Das Dienstkonto bekommt seinen Zugriff erst später und nur am Datenordner. In „logs“ kommt es nur, wenn der Ordner von dort erbt.
-        DataFolder.CreatePrivateFolder(Path.Combine(data, "logs"));
         Assert.True(new DirectoryInfo(data).GetAccessControl().AreAccessRulesProtected);
         Assert.False(new DirectoryInfo(Path.Combine(data, "logs")).GetAccessControl().AreAccessRulesProtected);
         Assert.True(FolderGuard.IsPrivate(Path.Combine(data, "logs")));

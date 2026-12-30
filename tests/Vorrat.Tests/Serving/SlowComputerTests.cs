@@ -3,6 +3,7 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Sockets;
 using System.Text;
+using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
@@ -53,7 +54,8 @@ public sealed class SlowComputerTests
     public async Task Unfinished_requests_are_limited_per_address_and_small_ones_in_size()
     {
         using var folder = new TempFolder();
-        await using var app = await StartAsync(folder);
+        // Kestrel trennt eine stockende Anfrage nach fünf Sekunden von selbst. Auf einem langsamen Rechner wäre die erste schon weg, bevor die letzte steht.
+        await using var app = await StartAsync(folder, services: s => s.Configure<KestrelServerOptions>(o => o.Limits.MinRequestBodyDataRate = null));
         var stalled = new List<TcpClient>();
         try
         {
@@ -61,7 +63,8 @@ public sealed class SlowComputerTests
             for (var i = 0; i < ClientConcurrency.PerAddress; i++) stalled.Add(await BeginAsync(app, "127.0.0.2", WindowsOperation.SyncUpdates, 1_000_000));
             using var same = Http(app, "127.0.0.2");
             using var other = Http(app, "127.0.0.3");
-            var refused = await UntilAsync(same, HttpStatusCode.ServiceUnavailable);
+            // Kommt die Nachfrage an, bevor alle stehen, belegt sie selbst einen Platz, und eine der stockenden wird abgewiesen: dann eine nachlegen.
+            var refused = await UntilAsync(same, HttpStatusCode.ServiceUnavailable, async () => stalled.Add(await BeginAsync(app, "127.0.0.2", WindowsOperation.SyncUpdates, 1_000_000)));
             Assert.Equal(10, refused.Headers.RetryAfter!.Delta!.Value.TotalSeconds);
             Assert.Equal(HttpStatusCode.NotFound, (await same.GetAsync("/Content/09/x.cab")).StatusCode); // Dateien zählen nicht
             Assert.Equal(HttpStatusCode.OK, (await ConfigAsync(other)).StatusCode);
@@ -91,10 +94,14 @@ public sealed class SlowComputerTests
         Assert.False(concurrency.TryEnter("10.0.0.201"));
     }
 
-    private static async Task<WebApplication> StartAsync(TempFolder folder, ServingTimes? times = null)
+    private static async Task<WebApplication> StartAsync(TempFolder folder, ServingTimes? times = null, Action<IServiceCollection>? services = null)
     {
         var options = new VorratOptions { DataFolder = folder.Path, Urls = ["http://127.0.0.1:0"], ClientUrls = ["http://127.0.0.1:0"], PasswordIterations = 1000, Log = new LogOptions { File = false, Level = "error" } };
-        var app = ServerHost.Build(options, b => b.Services.AddSingleton(times ?? new ServingTimes()));
+        var app = ServerHost.Build(options, b =>
+        {
+            b.Services.AddSingleton(times ?? new ServingTimes());
+            services?.Invoke(b.Services);
+        });
         await app.StartAsync();
         await app.Services.GetRequiredService<SetupService>().CompleteAsync(new SetupInput
         {
@@ -131,13 +138,14 @@ public sealed class SlowComputerTests
 
     private static Task<HttpResponseMessage> ConfigAsync(HttpClient http) => http.SendAsync(WindowsClientSimulator.Request(WindowsOperation.GetConfig, "<protocolVersion>2.90</protocolVersion>"));
 
-    private static async Task<HttpResponseMessage> UntilAsync(HttpClient http, HttpStatusCode status)
+    private static async Task<HttpResponseMessage> UntilAsync(HttpClient http, HttpStatusCode status, Func<Task>? before = null)
     {
         for (var i = 0; ; i++)
         {
             var answer = await ConfigAsync(http);
             if (answer.StatusCode == status) return answer;
             Assert.True(i < 200, $"bleibt bei {answer.StatusCode}");
+            if (before is not null) await before();
             await Task.Delay(50);
         }
     }

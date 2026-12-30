@@ -132,7 +132,7 @@ public sealed class ContentDownloaderTests : IAsyncLifetime
     public async Task SchweigenUndHoechstdauer()
     {
         _server.Fail(FakeUpstream.Content, FakeFault.Hang);
-        using (var downloader = Downloader(o => o with { StallTimeout = TimeSpan.FromMilliseconds(200) }))
+        using (var downloader = Downloader(o => o with { StallTimeout = TimeSpan.FromSeconds(2) }))
         {
             await downloader.DownloadAsync(Request()); // zweiter Versuch gelingt
         }

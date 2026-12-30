@@ -16,7 +16,7 @@ public sealed class DataFolder
     {
         Root = System.IO.Path.GetFullPath(path);
         if (Directory.Exists(Root)) Access = FolderGuard.Secure(Root);
-        else CreatePrivateFolder(Root);
+        else CreatePrivateFolder(Root, inherit: false);
         CreatePrivateFolder(Logs);
         CreatePrivateFolder(Temp);
     }
@@ -51,10 +51,12 @@ public sealed class DataFolder
         : "/var/lib/ictbaden/vorrat";
 
     /// <summary>Legt einen Ordner an, den nur das eigene Konto, Administratoren und das System lesen dürfen. Vorhandene bleiben unverändert.</summary>
-    public static void CreatePrivateFolder(string path)
+    /// <param name="path">Der Ordner.</param>
+    /// <param name="inherit">Unter Windows die Rechte des Ordners darüber übernehmen, wenn der schon geschützt ist. Der Datenordner selbst legt seine Rechte immer fest.</param>
+    public static void CreatePrivateFolder(string path, bool inherit = true)
     {
         if (Directory.Exists(path)) return;
-        if (OperatingSystem.IsWindows()) CreateWindowsFolder(path);
+        if (OperatingSystem.IsWindows()) CreateWindowsFolder(path, inherit);
         else Directory.CreateDirectory(path, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
     }
 
@@ -105,12 +107,12 @@ public sealed class DataFolder
     }
 
     [SupportedOSPlatform("windows")]
-    private static void CreateWindowsFolder(string path)
+    private static void CreateWindowsFolder(string path, bool inherit)
     {
         // Wie bei Dateien: In einem geschützten Ordner gelten dessen Rechte. Legt ein Administrator „logs“ an (service install), käme das Dienstkonto sonst nicht hinein,
         // und der Dienst bräche beim Start ab, ohne es irgendwo vermerken zu können.
         var parent = System.IO.Path.GetDirectoryName(System.IO.Path.TrimEndingDirectorySeparator(path));
-        if (parent is not null && Directory.Exists(parent) && FolderGuard.IsPrivate(parent))
+        if (inherit && parent is not null && Directory.Exists(parent) && FolderGuard.IsPrivate(parent))
         {
             Directory.CreateDirectory(path);
             return;

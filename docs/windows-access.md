@@ -121,15 +121,15 @@ A Windows 11 26H2 (build 26300), December 2026, against this server:
 
 - search in stages, approval, and the offer with the next search
 - the change from another server: its cookie is refused with `InvalidCookie`, and the computer assigns the updates it knows to the numbers of this server
-- HTTPS with a certificate of the server's own authority; the authority had no name constraints at that time
+- HTTPS with a certificate of the server's own authority, which is limited to the names and addresses of the server: once by name, once by address
+- an update nobody has decided on: shown as needed a few minutes after the search, and not installed
+- a rollout in waves, from the start to the installed update on the computer
 - download in ranges and installation of a cumulative update of 14 GB
 - reports of the search (event 147), of the state of all updates (156) and of the installation (183)
 
 ## Not yet confirmed with a real computer
 
-- **Updates nobody has decided on.** `ReportPredeploymentCheck` and `AllowDeadline` are sent as `1`; the specification does not explain them. The computer did name updates it only checks, but in the trial all of those were installed ones. Check: an update without a decision that a computer needs has to be shown as needed.
 - **A new deadline and a withdrawal.** Check that both reach a computer that already knows the update.
 - **Keeping to the window.** Search interval, restart at the scheduled time and not making up for missed installations follow the descriptions Microsoft gives for these policies; they have not been tried on a real computer. Some of them are among the *Legacy Policies* of Windows 11. Check with one computer: it searches and installs inside the window, restarts 15 minutes later, and does nothing after having been off during the window.
 - **A new version of Windows.** Check that a computer names its new version with the first search after a feature update, and that its next complete report follows.
-- **Limits of the certificate authority.** Its name constraints are encoded the way public authorities do it (excluded address ranges where no address is allowed, an empty name where no name is). OpenSSL accepts the own names and refuses all others; the same test (`NameConstraintTests`) uses the check of Windows when it runs there. Before the first rollout, check on a real computer that a search works with a name and, if you use one, with an address.
 - **Very large rules.** The rules of single older updates have more than 45 million characters. Such an answer goes out alone; whether Windows accepts it is not known.
