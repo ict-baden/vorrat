@@ -76,7 +76,7 @@ internal sealed class ContentFolder(VorratOptions options, DataFolder data, Disk
         if (await db.ReadAsync(r => r.ScalarAsync<long>("SELECT COUNT(*) FROM content_files WHERE state = 'ready'"), ct) > 0) throw ContentErrors.FolderUnavailable.Error();
         try
         {
-            DataFolder.CreatePrivateFolder(Root);
+            data.CreateFolder(Root);
             await File.WriteAllTextAsync(Path.Combine(Root, MarkerFile), "Update-Dateien von Vorrat. Diese Datei kennzeichnet den Ordner und muss hier bleiben.\nUpdate files of Vorrat. This file marks the folder and has to stay here.\n", ct);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)

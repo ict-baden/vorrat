@@ -124,12 +124,13 @@ A Windows 11 26H2 (build 26300), December 2026, against this server:
 - HTTPS with a certificate of the server's own authority, which is limited to the names and addresses of the server: once by name, once by address
 - an update nobody has decided on: shown as needed a few minutes after the search, and not installed
 - a rollout in waves, from the start to the installed update on the computer
+- a maintenance window from 17:00 to 20:00 with the policy the server creates for it: Windows searched and downloaded inside the window, began to install by itself at the planned hour (19:00) and restarted by itself 15 minutes after the installation
 - download in ranges and installation of a cumulative update of 14 GB
 - reports of the search (event 147), of the state of all updates (156) and of the installation (183)
 
 ## Not yet confirmed with a real computer
 
 - **A new deadline and a withdrawal.** Check that both reach a computer that already knows the update.
-- **Keeping to the window.** Search interval, restart at the scheduled time and not making up for missed installations follow the descriptions Microsoft gives for these policies; they have not been tried on a real computer. Some of them are among the *Legacy Policies* of Windows 11. Check with one computer: it searches and installs inside the window, restarts 15 minutes later, and does nothing after having been off during the window.
+- **A missed window.** Not making up for missed installations follows the description Microsoft gives for the policy. Check with one computer: after having been off during the window it does nothing until the next one. Some of these policies are among the *Legacy Policies* of Windows 11.
 - **A new version of Windows.** Check that a computer names its new version with the first search after a feature update, and that its next complete report follows.
 - **Very large rules.** The rules of single older updates have more than 45 million characters. Such an answer goes out alone; whether Windows accepts it is not known.

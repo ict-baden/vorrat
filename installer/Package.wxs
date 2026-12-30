@@ -116,13 +116,17 @@
     <!-- Erst wenn alles andere gelungen ist: Bricht das Entfernen ab, sind Programm und Dienst wieder da -->
     <SetProperty Id="DeleteService" Value="&quot;[System64Folder]sc.exe&quot; delete ictbaden-vorrat" Before="DeleteService" Sequence="execute" />
     <CustomAction Id="DeleteService" BinaryRef="Wix4UtilCA_X64" DllEntry="WixQuietExec" Execute="commit" Impersonate="no" Return="ignore" />
+    <!-- Die Quelle in der Ereignisanzeige legt „service install“ an -->
+    <SetProperty Id="DeleteEventSource" Value="&quot;[System64Folder]reg.exe&quot; delete HKLM\SYSTEM\CurrentControlSet\Services\EventLog\Application\ictbaden-vorrat /f" Before="DeleteEventSource" Sequence="execute" />
+    <CustomAction Id="DeleteEventSource" BinaryRef="Wix4UtilCA_X64" DllEntry="WixQuietExec" Execute="commit" Impersonate="no" Return="ignore" />
 
     <InstallExecuteSequence>
       <Custom Action="ForeignService" After="CostFinalize" Condition="EXISTINGSERVICE AND NOT (EXISTINGSERVICE ~&gt;&lt; INSTALLFOLDER) AND NOT REMOVE" />
       <Custom Action="UndoInstallService" After="InstallFiles" Condition="NOT EXISTINGSERVICE AND NOT (REMOVE = &quot;ALL&quot;)" />
       <Custom Action="InstallService" After="UndoInstallService" Condition="NOT EXISTINGSERVICE AND NOT (REMOVE = &quot;ALL&quot;)" />
       <Custom Action="StartService" After="StartServices" Condition="EXISTINGSERVICE AND NOT (REMOVE = &quot;ALL&quot;)" />
-      <Custom Action="DeleteService" Before="InstallFinalize" Condition="REMOVE = &quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+      <Custom Action="DeleteEventSource" Before="InstallFinalize" Condition="REMOVE = &quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+      <Custom Action="DeleteService" Before="DeleteEventSource" Condition="REMOVE = &quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
     </InstallExecuteSequence>
 
     <!-- Oberfläche: Lizenz, Auswahl der Firewallregel und des Ordners, am Ende der Weg zum Einrichtungscode -->

@@ -21,6 +21,10 @@ public sealed class FolderAccessTests
         Assert.True(new DirectoryInfo(data).GetAccessControl().AreAccessRulesProtected);
         Assert.False(new DirectoryInfo(Path.Combine(data, "logs")).GetAccessControl().AreAccessRulesProtected);
         Assert.True(FolderGuard.IsPrivate(Path.Combine(data, "logs")));
+        // Eine Sicherung anderswo enthält jedes Geheimnis; dort zählt nicht, wer den Ordner darüber lesen darf.
+        var outside = Path.Combine(folder.Path, "sicherung");
+        new DataFolder(data).CreateFolder(outside);
+        Assert.True(new DirectoryInfo(outside).GetAccessControl().AreAccessRulesProtected);
     }
 
     [Fact]

@@ -10,12 +10,12 @@ Everything is in the database and in the [data folder](installation.md#data-fold
 |---|---|
 | **Accounts:** name, user name, email address, language, groups, roles; passwords only as a hash | *Users* |
 | **Sessions and accesses:** time, address, kind of browser or computer | *Users*, own account |
-| **Windows computers:** name, network address, version and language of Windows, model, which updates are needed, installed or failed, and when; notes and reasons people enter. The history of single events is kept for 90 days by default. The signed-in user of a computer is not transmitted. | *Computers*, *Settings › Computers* |
+| **Windows computers:** name, network address, version, language and architecture of Windows, manufacturer, model and BIOS version, which updates are needed, installed or failed, and when; notes and reasons people enter. The history of single events is kept for 90 days by default. The signed-in user of a computer is not transmitted. | *Computers*, *Settings › Computers* |
 | **Decisions about updates:** who approved, declined or withdrew what and when, with comment. Kept for good as evidence, also after a group is deleted. | *Reports*, *Audit log* |
 | **Daily figures:** number of computers by standing for every group, for 400 days | *Overview* |
 | **Transfer packages:** other servers with their public key, who created or imported a package. A package contains updates and, if chosen, approvals with their comments and names of groups; never computers or accounts. | *Transfer* |
 | **Events and alerts:** what happened on the server and which alerts were sent | *Administration*. How long they are kept is set under *Settings › Retention*. |
-| **Audit log:** who changed what | *Audit log*. It cannot be changed, only exported. |
+| **Audit log:** who changed what and when, with the network address | *Audit log*. It cannot be changed, only exported. |
 | **Mails and webhooks** that wait or were sent | *Administration* |
 | **Log files** of the server | data folder, 30 days by default |
 
@@ -31,7 +31,7 @@ The demo (`--demo`) uses made-up data in a temporary folder and deletes it at th
 
 ## Deleting
 
-- **A person:** delete the account. The name stays in the audit log, which cannot be changed.
+- **A person:** delete the account. The name and the network addresses it was used from stay in the audit log, which cannot be changed; the name also stays in decisions about updates.
 - **A computer:** delete it under *Computers*; its state, history and reasons go with it. With *Settings › Computers* the server does this by itself after a number of days without contact. What only announced itself and never registered disappears after a day in any case. A computer that reports again is created anew.
 - **Everything:** stop the server, `vorrat service uninstall`, then delete the data folder, the PostgreSQL database if you use one, and the backups.
 

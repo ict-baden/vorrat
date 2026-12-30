@@ -85,7 +85,7 @@ A new group starts without approvals. Rules with `allGroups` add theirs within a
 - The waiting time begins when all files are here and every group of the wave with computers has had a maintenance window.
 - After it the next wave starts if at least `minInstalledPercent` of the computers in the present wave have installed all updates that apply to them. Computers to which nothing applies do not count; computers that have not reported count as not finished. The last wave ends with its waiting time.
 - Computers that joined a group through their own policy after the wave had begun count neither as finished nor as failed until somebody assigns them (`POST /computers/assign`, also to the group they are in). If a wave has only such computers, the next one does not start by itself.
-- More than `maxFailed` computers with an error stop the rollout at any time: `state: "paused"`, `pausedReason: "tooManyFailed"`, event `approvals.rolloutPaused`. No further computer starts an installation from it.
+- More than `maxFailed` computers with an error stop the rollout at any time: `state: "paused"`, `pausedReason: "tooManyFailed"`, event `approvals.rolloutPaused`. No further computer is offered the updates; one that already has the offer can still install until its next search.
 - Too few finished computers: `pausedReason: "tooFewInstalled"`, event `approvals.rolloutStalled`. The next wave does not start, but computers of the present ones keep installing.
 - `resume` accepts the errors so far and starts the waiting time again. If the same computer fails once more, that is a new error. `next` starts the next wave at once. `cancel` withdraws the approvals of the rollout. After restoring a backup, running rollouts are paused (`restored`).
 

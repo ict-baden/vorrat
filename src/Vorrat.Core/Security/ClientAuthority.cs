@@ -124,7 +124,7 @@ internal sealed class ClientAuthority(VorratOptions options, DataFolder folder, 
 
     private Issued Issue(IReadOnlyList<string> names)
     {
-        DataFolder.CreatePrivateFolder(folder.ClientAccess);
+        folder.CreateFolder(folder.ClientAccess);
         using var authority = OpenAuthority() ?? CreateAuthority(names);
         // Windows wiese ein solches Zertifikat ganz ab, auch unter den bisherigen Namen: Dann bekäme kein Rechner mehr Updates.
         if (NameConstraints.Read(authority) is { } permitted && names.Where(n => !NameConstraints.Covers(permitted, n)).ToList() is { Count: > 0 } outside)

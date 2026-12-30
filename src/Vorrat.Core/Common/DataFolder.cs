@@ -16,9 +16,9 @@ public sealed class DataFolder
     {
         Root = System.IO.Path.GetFullPath(path);
         if (Directory.Exists(Root)) Access = FolderGuard.Secure(Root);
-        else CreatePrivateFolder(Root, inherit: false);
-        CreatePrivateFolder(Logs);
-        CreatePrivateFolder(Temp);
+        else CreatePrivateFolder(Root);
+        CreateFolder(Logs);
+        CreateFolder(Temp);
     }
 
     /// <summary>Wurzel.</summary>
@@ -50,13 +50,23 @@ public sealed class DataFolder
         ? System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "ICT-Baden", "Vorrat")
         : "/var/lib/ictbaden/vorrat";
 
+    /// <summary>
+    /// Legt einen Ordner mit engen Rechten an. Im Datenordner gelten unter Windows dessen Rechte: Legt ein Administrator „logs“ oder „backup“ an (service install, vorrat backup),
+    /// käme das Dienstkonto sonst nicht hinein, und der Dienst bräche beim Start ab, ohne es vermerken zu können. Außerhalb legt der Ordner seine Rechte selbst fest.
+    /// </summary>
+    public void CreateFolder(string path)
+    {
+        var relative = System.IO.Path.GetRelativePath(Root, System.IO.Path.GetFullPath(path));
+        var inside = !System.IO.Path.IsPathRooted(relative) && relative.Split(System.IO.Path.DirectorySeparatorChar)[0] != "..";
+        if (OperatingSystem.IsWindows() && inside && FolderGuard.IsPrivate(Root)) Directory.CreateDirectory(path);
+        else CreatePrivateFolder(path);
+    }
+
     /// <summary>Legt einen Ordner an, den nur das eigene Konto, Administratoren und das System lesen dürfen. Vorhandene bleiben unverändert.</summary>
-    /// <param name="path">Der Ordner.</param>
-    /// <param name="inherit">Unter Windows die Rechte des Ordners darüber übernehmen, wenn der schon geschützt ist. Der Datenordner selbst legt seine Rechte immer fest.</param>
-    public static void CreatePrivateFolder(string path, bool inherit = true)
+    public static void CreatePrivateFolder(string path)
     {
         if (Directory.Exists(path)) return;
-        if (OperatingSystem.IsWindows()) CreateWindowsFolder(path, inherit);
+        if (OperatingSystem.IsWindows()) CreateWindowsFolder(path);
         else Directory.CreateDirectory(path, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
     }
 
@@ -107,16 +117,8 @@ public sealed class DataFolder
     }
 
     [SupportedOSPlatform("windows")]
-    private static void CreateWindowsFolder(string path, bool inherit)
+    private static void CreateWindowsFolder(string path)
     {
-        // Wie bei Dateien: In einem geschützten Ordner gelten dessen Rechte. Legt ein Administrator „logs“ an (service install), käme das Dienstkonto sonst nicht hinein,
-        // und der Dienst bräche beim Start ab, ohne es irgendwo vermerken zu können.
-        var parent = System.IO.Path.GetDirectoryName(System.IO.Path.TrimEndingDirectorySeparator(path));
-        if (inherit && parent is not null && Directory.Exists(parent) && FolderGuard.IsPrivate(parent))
-        {
-            Directory.CreateDirectory(path);
-            return;
-        }
         var security = new DirectorySecurity();
         security.SetAccessRuleProtection(isProtected: true, preserveInheritance: false);
         foreach (var sid in PrivateAccounts())

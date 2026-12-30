@@ -75,7 +75,7 @@ internal sealed class BackupService(Db db, DataFolder folder, MasterKey key, IAu
         if (db.Dialect is not SqliteDialect sqlite) throw new ConfigurationException("Diese Sicherung gibt es nur für SQLite. PostgreSQL bitte mit pg_dump sichern (docs/backup.md).");
         target = Path.GetFullPath(target);
         if (File.Exists(target)) throw new ConfigurationException($"Die Datei gibt es schon: {target}");
-        DataFolder.CreatePrivateFolder(Path.GetDirectoryName(target)!);
+        folder.CreateFolder(Path.GetDirectoryName(target)!);
         var copy = Path.Combine(folder.Temp, $"{Ids.New()}.db");
         var partial = target + ".teil";
         try
@@ -159,7 +159,7 @@ internal sealed class BackupService(Db db, DataFolder folder, MasterKey key, IAu
             var notes = new List<string>();
             var current = folder.Path(DatabaseOptions.SqliteFileName);
             var kept = Path.Combine(folder.Backups, $"{RestorePrefix}{stamp}.db");
-            DataFolder.CreatePrivateFolder(folder.Backups);
+            folder.CreateFolder(folder.Backups);
             // Zuerst das Schreibprotokoll und jede Datei für sich: Bliebe ein fremdes „-wal“ liegen, spielte SQLite es in die neue Datenbank ein.
             foreach (var suffix in SqliteDialect.SideFiles.Append(""))
             {
@@ -203,14 +203,14 @@ internal sealed class BackupService(Db db, DataFolder folder, MasterKey key, IAu
                 if (clientAccess.Count > 0 ? new[] { ClientAuthority.AuthorityFile, ClientAuthority.AuthorityKeyFile }.All(Same) : !keyReplaced) return;
                 if (present.Count > 0)
                 {
-                    DataFolder.CreatePrivateFolder(keptAccess);
+                    folder.CreateFolder(keptAccess);
                     foreach (var name in present) Move(Path.Combine(folder.ClientAccess, name), Path.Combine(keptAccess, name));
                     notes.Add(clientAccess.Count > 0
                         ? $"Bisherige Zertifizierungsstelle des Windows-Zugangs aufgehoben: {keptAccess}. Rechner, die ihr schon vertrauen, brauchen jetzt die aus der Sicherung."
                         : $"Bisherige Zertifizierungsstelle des Windows-Zugangs aufgehoben: {keptAccess}. Sie passt nicht zum Hauptschlüssel aus der Sicherung, und die Sicherung enthält keine andere.");
                 }
                 if (clientAccess.Count == 0) return;
-                DataFolder.CreatePrivateFolder(folder.ClientAccess);
+                folder.CreateFolder(folder.ClientAccess);
                 foreach (var (name, content) in clientAccess) Write(Path.Combine(folder.ClientAccess, name), content);
                 notes.Add("Zertifizierungsstelle des Windows-Zugangs zurückgeholt.");
 

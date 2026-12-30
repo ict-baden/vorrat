@@ -87,6 +87,13 @@ Only administrators and the service can open the data folder.
 
 On Linux, run commands with `sudo vorrat …`, for example `sudo vorrat backup`. In the deb and rpm packages the command uses the settings from `/etc/ictbaden/vorrat/vorrat.env`, and what it creates in the data folder belongs to the service afterwards.
 
+On Windows, open PowerShell as Administrator and use the full path. With a data folder of your own, add it to every command:
+
+```powershell
+& "C:\Program Files\ICT Baden\Vorrat\vorrat.exe" backup
+& "C:\Program Files\ICT Baden\Vorrat\vorrat.exe" backup --data "D:\Vorrat"
+```
+
 **Many servers, or no questions:** `msiexec /i vorrat-win-x64.msi /qn` installs silently and never restarts Windows by itself. Further values go at the end of the line:
 
 | Value | |
@@ -119,7 +126,7 @@ Neither side answers the paths of the other: the interface cannot be reached thr
 
 **Certificate for the Windows access.** Windows accepts updates over HTTPS only from a server it trusts. The simplest way is the own certificate authority of Vorrat:
 
-1. *Administration › Server › Windows access › Issue certificate*, or on the console `vorrat certificate client --name updates.example.com`. Enter every name and address the computers use, **also those you plan to use**: the authority is created for exactly these, see [below](#another-name-later).
+1. *Administration › Server › Access for Windows computers › Issue certificate*, or on the console `vorrat certificate client --name updates.example.com`. Enter every name and address the computers use, **also those you plan to use**: the authority is created for exactly these, see [below](#another-name-later).
 2. Restart the server. It now listens on `https://*:8531`.
 3. *Download certificate authority* (`vorrat-ca.crt`) and distribute it to the computers, for example by group policy: *Computer Configuration › Policies › Windows Settings › Security Settings › Public Key Policies › Trusted Root Certification Authorities*.
 
@@ -137,6 +144,32 @@ The authority is valid for 15 years, the certificate of the server for about 13 
 To avoid the gap, prefer a name to an address: a name such as `updates.example.com` can move to another server or address without touching the authority.
 
 Plain HTTP on the usual port 8530 exists only if you ask for it: `"clientUrls": ["http://*:8530"]`. Windows still checks the signature of every update, but anybody in the network can see and disturb the traffic. `"clientUrls": ["none"]` keeps the access closed.
+
+### Update files on another disk (Linux)
+
+The service on Linux may write only to its own data folder. For a `contentFolder` elsewhere, give it access once, here for `/srv/updates`:
+
+```bash
+sudo groupadd --system vorrat-updates
+sudo mkdir -p /srv/updates
+sudo chgrp vorrat-updates /srv/updates
+sudo chmod 2770 /srv/updates
+sudo systemctl edit ictbaden-vorrat
+```
+
+In the editor, enter these lines, save, and restart the service with `sudo systemctl restart ictbaden-vorrat`:
+
+```ini
+[Unit]
+RequiresMountsFor=/srv/updates
+
+[Service]
+Environment=VORRAT_CONTENT_FOLDER=/srv/updates
+ReadWritePaths=/srv/updates
+SupplementaryGroups=vorrat-updates
+```
+
+Without this the server starts, but downloads nothing and says in its log that the folder cannot be used. On Windows, the account `NT SERVICE\ictbaden-vorrat` needs the right to change the folder.
 
 ## Service
 
@@ -201,7 +234,7 @@ docker compose -f packaging/compose.yaml up -d
 | Windows | `%ProgramData%\ICT-Baden\Vorrat` |
 | Linux | `/var/lib/ictbaden/vorrat` |
 
-Another folder: `--data <folder>` or `VORRAT_DATA`. It contains the SQLite database, the master key (`schluessel`), the certificate authority for the Windows access (`windows-zugang`), logs, backups and `vorrat.json`. With SQLite exactly one server may use a folder.
+Another folder: `--data <folder>`, or `VORRAT_DATA` when you start the program yourself or in the container. A service gets its folder when it is set up (`DATAFOLDER` of the MSI, `service install --data`) and ignores `VORRAT_DATA`. The folder contains the SQLite database, the master key (`schluessel`), the certificate authority for the Windows access (`windows-zugang`), logs, backups and `vorrat.json`. With SQLite exactly one server may use a folder.
 
 The update files are in `inhalt`, or in the folder named by `contentFolder`. Plan several hundred gigabytes for Windows 11 and Windows Server; a single cumulative update can have 14 GB, of which each computer loads only a part. The file `vorrat-inhalt.txt` marks the folder: if it is missing although there were update files already, for example because a disk is not mounted, the server stops downloading and shows a notice instead of filling the wrong disk. If the files are really lost, create the folder with an empty file of that name; the next check downloads them again. Backups do not contain the update files.
 
@@ -238,8 +271,8 @@ Values come from `vorrat.json` in the data folder, then from environment variabl
 | `proxyHops` | `VORRAT_PROXY_HOPS` | 1 | Number of trusted proxies a request passes one after the other |
 | `allowedHosts` | `VORRAT_ALLOWED_HOSTS` | – | Further names of this server, see [Host names](#host-names) |
 | `metrics` | `VORRAT_METRICS` | `true` | Offer `/metrics` |
-| `maxRequestMegabytes` | `VORRAT_MAX_REQUEST_MEGABYTES` | 64 | Largest upload |
-| `contentFolder` | `VORRAT_CONTENT_FOLDER` | `inhalt` | Folder for the update files, relative to the data folder or a path of its own on a large disk. Several nodes need the same folder. |
+| `maxRequestMegabytes` | `VORRAT_MAX_REQUEST_MEGABYTES` | 64 | Largest single request, 1 to 1024. Transfer packages are uploaded in pieces and can be much larger. |
+| `contentFolder` | `VORRAT_CONTENT_FOLDER` | `inhalt` | Folder for the update files, relative to the data folder or a path of its own on a large disk ([on Linux the service needs access](#update-files-on-another-disk-linux)). Several nodes need the same folder. |
 | `database.kind` | `VORRAT_DATABASE_KIND` | `sqlite` | `sqlite` or `postgresql` |
 | `database.connectionString` | `VORRAT_DATABASE_CONNECTION_STRING` | – | PostgreSQL connection |
 | `https.certificate` | `VORRAT_HTTPS_CERTIFICATE` | – | PFX or PEM file, relative to the data folder |

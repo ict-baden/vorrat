@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+using Vorrat.Core.Content;
 using Vorrat.Core.Data;
 using Vorrat.Core.Operations;
 using Vorrat.Core.Security;
@@ -61,13 +62,20 @@ internal sealed class TransferUploads(VorratOptions options, DataFolder data)
         }
         validation.ThrowIfInvalid();
 
-        DataFolder.CreatePrivateFolder(data.Path(options.ContentFolder));
-        DataFolder.CreatePrivateFolder(Root);
+        try
+        {
+            data.CreateFolder(data.Path(options.ContentFolder));
+            data.CreateFolder(Root);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            throw ContentFolder.Unavailable(ex);
+        }
         if (Directory.GetDirectories(Root).Length >= MaxOpen) throw CommonErrors.TooManyRequests.Error();
         var needed = files.Sum(f => f.Size);
         if (TransferFolders.Disk(Root).Free is { } free && free - KeepFree < needed) throw TransferFolders.Full(needed, free - KeepFree);
         var id = Ids.New();
-        DataFolder.CreatePrivateFolder(FolderOf(id));
+        data.CreateFolder(FolderOf(id));
         DataFolder.WritePrivateFile(Path.Combine(FolderOf(id), StateFile), TransferFormat.Write(files.Select(f => new Announced(f.Name!, f.Size)).ToList()));
         return Get(access, id);
     }

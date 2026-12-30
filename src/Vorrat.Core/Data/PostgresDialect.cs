@@ -20,9 +20,10 @@ public sealed class PostgresDialect : Dialect
         {
             builder = new NpgsqlConnectionStringBuilder(connectionString);
         }
-        catch (ArgumentException ex)
+        catch (ArgumentException)
         {
-            throw new ConfigurationException($"Verbindungszeichenfolge für PostgreSQL ist nicht lesbar: {ex.Message}");
+            // Ohne die Meldung von Npgsql: Sie wiederholt Teile der Zeichenfolge, und das kann ein Stück des Kennworts sein. Als Windows-Dienst steht dieser Text in der Ereignisanzeige.
+            throw new ConfigurationException("Verbindungszeichenfolge für PostgreSQL ist nicht lesbar (database.connectionString). Namen der Angaben prüfen; Werte mit Semikolon oder Gleichheitszeichen brauchen Anführungszeichen.");
         }
         if (string.IsNullOrEmpty(builder.ApplicationName)) builder.ApplicationName = "Vorrat";
         if (!builder.ContainsKey("Timezone")) builder.Timezone = "UTC";

@@ -39,8 +39,9 @@ What is missing or different than you might expect.
 - **The addresses open at the start.** After issuing the first certificate the server has to be restarted once. Renewals need no restart.
 - **The certificate authority cannot be replaced** in the browser, and it is valid only for the names it was created with. For another name see [installation.md](installation.md#another-name-later); every computer then needs the new authority.
 - **Drivers** and updates with encrypted files (feature updates) are never offered to computers.
+- **Pausing a rollout stops new offers, not installations already offered.** Windows does not ask the server again before it installs. A computer that already has the offer learns of the pause with its next search and can still install until then.
 - **A maintenance window limits what the server offers, not what Windows does.** Installing and restarting inside the window depend on the policy of the computers, and after a change of the window they need a new one. Some computers miss maintenance windows shorter than three hours. [What the server controls and what Windows decides](windows-access.md#maintenance-windows).
-- **Some points are not confirmed with a real computer**, for example how exactly Windows keeps to a maintenance window. They are listed in [windows-access.md](windows-access.md#not-yet-confirmed-with-a-real-computer). The automatic tests use a replica of the client of Windows 11 26H2.
+- **Some points are not confirmed with a real computer**, for example what Windows does after a maintenance window it missed. They are listed in [windows-access.md](windows-access.md#not-yet-confirmed-with-a-real-computer). The automatic tests use a replica of the client of Windows 11 26H2.
 
 ## Sign-in and data
 

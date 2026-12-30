@@ -14,6 +14,7 @@ $program = Join-Path $env:ProgramFiles 'ICT Baden\Vorrat'
 $data = Join-Path $env:ProgramData 'ICT-Baden\Vorrat'
 $shortcut = Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\Vorrat.url'
 $rule = 'Vorrat: Windows access (TCP 8531)'
+$source = "HKLM:\SYSTEM\CurrentControlSet\Services\EventLog\Application\$service"
 $logs = if ($env:RUNNER_TEMP) { $env:RUNNER_TEMP } else { $env:TEMP }
 $script:run = 0
 
@@ -69,6 +70,9 @@ Assert ($state.PathName -like "*$program\vorrat.exe*") "Der Dienst benutzt das P
 Assert ((sc.exe qfailure $service | Select-String 'RESTART').Count -eq 3) 'Nach Fehlern startet der Dienst dreimal neu'
 $code = Get-Content (Join-Path $data 'einrichtungscode.txt') -Raw
 Assert $code 'Den Einrichtungscode gibt es'
+Assert (Test-Path $source) 'Die Quelle in der Ereignisanzeige gibt es'
+$events = Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = $service } -ErrorAction SilentlyContinue | ForEach-Object { $_.ToXml() }
+Assert (-not ($events | Where-Object { $_.Contains($code.Trim()) })) 'Der Einrichtungscode steht nicht in der Ereignisanzeige'
 $open = (Get-Acl $data).Access | ForEach-Object { try { $_.IdentityReference.Translate([Security.Principal.SecurityIdentifier]).Value } catch { "$($_.IdentityReference)" } } |
     Where-Object { $_ -in 'S-1-1-0', 'S-1-5-11', 'S-1-5-32-545' }
 Assert (-not $open) "Der Datenordner ist für allgemeine Gruppen geschlossen (offen für: $open)"
@@ -103,6 +107,7 @@ Wait-Ready
 Step 'Entfernen'
 Invoke-Msi '/x', "`"$New`""
 Assert (-not (Get-Vorrat)) 'Der Dienst ist weg'
+Assert (-not (Test-Path $source)) 'Die Quelle in der Ereignisanzeige ist weg'
 Assert (-not (Test-Path $program)) 'Der Programmordner ist weg'
 Assert (-not (Test-Path $shortcut)) 'Der Eintrag im Startmenü ist weg'
 Assert (-not (Get-Rule)) 'Die Firewallregel ist weg'
