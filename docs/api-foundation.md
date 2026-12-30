@@ -59,7 +59,7 @@ All codes: [error-codes.md](error-codes.md).
 ### `GET /info` – without sign-in
 
 ```json
-{ "product": "Vorrat", "apiVersion": 1, "version": "0.9.0", "setupRequired": false, "demo": false,
+{ "product": "Vorrat", "apiVersion": 1, "version": "1.0.0", "setupRequired": false, "demo": false,
   "instanceName": "Werk Süd", "environment": { "kind": "production", "name": null, "color": null },
   "languages": ["en", "de", "es", "fr", "zh-Hans"], "defaultLanguage": "de",
   "insecureTransport": false,
@@ -71,8 +71,8 @@ All codes: [error-codes.md](error-codes.md).
 ### `GET /system` – permission `operations.system`
 
 ```json
-{ "version": "0.9.0", "commit": "dc44e84", "runtime": ".NET 10.0.1", "os": "…", "architecture": "x64",
-  "startedAt": "…", "node": "SRV01-4711", "nodes": [ { "id": "SRV01-4711", "startedAt": "…", "seenAt": "…", "version": "0.9.0" } ],
+{ "version": "1.0.0", "commit": "dc44e84", "runtime": ".NET 10.0.1", "os": "…", "architecture": "x64",
+  "startedAt": "…", "node": "SRV01-4711", "nodes": [ { "id": "SRV01-4711", "startedAt": "…", "seenAt": "…", "version": "1.0.0" } ],
   "database": { "kind": "sqlite"|"postgresql", "version": "3.50.4", "sizeBytes": 123456|null, "schema": [ { "module": "security", "number": 3 } ] },
   "content": { "objects": 12, "bytes": 34567 }, "dataFolderFreeBytes": 12345678, "now": "…", "lastBackupAt": "…"|null }
 ```

@@ -4,7 +4,7 @@ All notable changes to Vorrat are documented here. Format: [Keep a Changelog](ht
 
 ## [Unreleased]
 
-## [0.9.0] - 2026-12-30
+## [1.0.0] - 2026-12-30
 
 The first public version of Vorrat, the self-hosted update server for Windows computers in plants, laboratories and isolated networks. The computers fetch their updates from it as they would from WSUS; nothing is installed on them. It runs on Windows, Linux or in a container, with SQLite or PostgreSQL.
 
@@ -52,5 +52,5 @@ To look around first, start `vorrat --demo`: a made-up plant with 120 computers 
 - There are no drivers and no updates with encrypted files, which includes some feature updates. Windows 7 and 8.1 are not supported.
 - The complete list is in [Limitations](docs/limitations.md).
 
-[Unreleased]: https://github.com/ict-baden/vorrat/compare/v0.9.0...HEAD
-[0.9.0]: https://github.com/ict-baden/vorrat/releases/tag/v0.9.0
+[Unreleased]: https://github.com/ict-baden/vorrat/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/ict-baden/vorrat/releases/tag/v1.0.0

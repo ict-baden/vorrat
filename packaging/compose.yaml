@@ -8,7 +8,7 @@ name: vorrat
 
 services:
   vorrat:
-    image: ghcr.io/ict-baden/vorrat:0.9
+    image: ghcr.io/ict-baden/vorrat:1.0
     restart: unless-stopped
     depends_on:
       db:

@@ -44,7 +44,7 @@ These systems never start a new service by themselves; the second line does it. 
 
 ```bash
 docker run -d --name vorrat --restart unless-stopped -p 127.0.0.1:9330:9330 -p 8531:8531 \
-  -v vorrat:/var/lib/ictbaden/vorrat ghcr.io/ict-baden/vorrat:0.9
+  -v vorrat:/var/lib/ictbaden/vorrat ghcr.io/ict-baden/vorrat:1.0
 docker logs vorrat        # shows the setup code
 ```
 
@@ -207,11 +207,11 @@ The image `ghcr.io/ict-baden/vorrat` is based on Ubuntu 24.04 and exists for amd
 
 ```bash
 docker run -d --name vorrat -p 127.0.0.1:9330:9330 -p 8531:8531 \
-  -e VORRAT_CLIENT_HTTPS_NAMES=updates.example.com -v vorrat:/var/lib/ictbaden/vorrat ghcr.io/ict-baden/vorrat:0.9
+  -e VORRAT_CLIENT_HTTPS_NAMES=updates.example.com -v vorrat:/var/lib/ictbaden/vorrat ghcr.io/ict-baden/vorrat:1.0
 docker logs vorrat        # shows the setup code
 ```
 
-`0.9.0` is one version, `0.9` the newest correction of it, `latest` the newest version. To build it yourself, from the root of the repository: `docker build -f packaging/Dockerfile -t vorrat .`
+`1.0.0` is one version, `1.0` the newest correction of it, `latest` the newest version. To build it yourself, from the root of the repository: `docker build -f packaging/Dockerfile -t vorrat .`
 
 [`packaging/compose.yaml`](../packaging/compose.yaml) is an example with PostgreSQL. It needs only this one file:
 

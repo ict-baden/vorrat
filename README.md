@@ -134,11 +134,11 @@ One Vorrat server stands in the office network and fetches the updates. A second
 | **Debian, Ubuntu** arm64 | [vorrat-linux-arm64.deb](https://github.com/ict-baden/vorrat/releases/latest/download/vorrat-linux-arm64.deb) | [vorrat-linux-arm64.tar.gz](https://github.com/ict-baden/vorrat/releases/latest/download/vorrat-linux-arm64.tar.gz) |
 | **Fedora, RHEL** x64 | [vorrat-linux-x64.rpm](https://github.com/ict-baden/vorrat/releases/latest/download/vorrat-linux-x64.rpm) | [vorrat-linux-x64.tar.gz](https://github.com/ict-baden/vorrat/releases/latest/download/vorrat-linux-x64.tar.gz) |
 | **Fedora, RHEL** arm64 | [vorrat-linux-arm64.rpm](https://github.com/ict-baden/vorrat/releases/latest/download/vorrat-linux-arm64.rpm) | [vorrat-linux-arm64.tar.gz](https://github.com/ict-baden/vorrat/releases/latest/download/vorrat-linux-arm64.tar.gz) |
-| **Container** amd64, arm64 | `ghcr.io/ict-baden/vorrat:0.9` | |
+| **Container** amd64, arm64 | `ghcr.io/ict-baden/vorrat:1.0` | |
 
 ```bash
 docker run -d --name vorrat --restart unless-stopped -p 127.0.0.1:9330:9330 -p 8531:8531 \
-  -v vorrat:/var/lib/ictbaden/vorrat ghcr.io/ict-baden/vorrat:0.9
+  -v vorrat:/var/lib/ictbaden/vorrat ghcr.io/ict-baden/vorrat:1.0
 docker logs vorrat        # shows the setup code
 ```
 

@@ -93,7 +93,7 @@ Computers that lack updates or have errors do not change the result: some always
 
 ```json
 { "state": "attention",
-  "server": { "running": true, "version": "0.9.0" },
+  "server": { "running": true, "version": "1.0.0" },
   "computers": { "computers": 120, "current": 102, "behind": 9, "failed": 5, "silent": 4, "undecided": 3, "nothingApproved": 0, "percent": 85 },
   "attention": { "updatesToDecide": 5, "rolloutsPaused": 1, "computersUnassigned": 2 },
   "sync": { "mode": "online", "lastSuccessAt": "2026-12-30T02:02:11.000Z", "nextAt": "2026-12-31T02:00:00.000Z", "failed": false, "error": null },

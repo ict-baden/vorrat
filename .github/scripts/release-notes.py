@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Text eines Releases (englisch, Markdown): python3 release-notes.py v0.9.0 > notes.md
+"""Text eines Releases (englisch, Markdown): python3 release-notes.py v1.0.0 > notes.md
 
 Nimmt den Abschnitt „## [Version]“ aus CHANGELOG.md und hängt Downloads, Container und Prüfung an. Bricht ab, wenn die Version aus
 Directory.Build.props eine andere ist oder der Abschnitt fehlt. Vorabversionen (1.1.0-rc1) dürfen den Abschnitt ihrer Version (1.1.0)
