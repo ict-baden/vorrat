@@ -134,8 +134,10 @@ internal sealed class ClientAuthority(VorratOptions options, DataFolder folder, 
         var now = clock.Now;
         using var key = RSA.Create(2048);
         var subject = new X500DistinguishedNameBuilder();
-        var common = names.FirstOrDefault(n => NameConstraints.AddressOf(n) is null) ?? ProductInfo.Name; // eine Adresse läse mancher hier als Rechnernamen, und den erlaubt die Stelle nicht
-        subject.AddCommonName(common.Length > 64 ? common[..64] : common);
+        // Nur ein Rechnername kommt als Common Name hinein: Gibt es keinen, liest Windows jeden anderen Text dort als Namen, findet ihn in der Stelle ausgeschlossen
+        // und weist das Zertifikat ab (HasExcludedNameConstraint). OpenSSL sieht darüber hinweg.
+        if (names.FirstOrDefault(n => NameConstraints.AddressOf(n) is null) is { } common) subject.AddCommonName(common.Length > 64 ? common[..64] : common);
+        else subject.AddOrganizationName(ProductInfo.Name);
         var request = new CertificateRequest(subject.Build(), key, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
         var alternative = new SubjectAlternativeNameBuilder();
         foreach (var name in names)

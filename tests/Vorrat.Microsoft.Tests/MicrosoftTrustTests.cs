@@ -46,7 +46,10 @@ public sealed class MicrosoftTrustTests : IDisposable
 
         Assert.False(await ConnectAsync(good, intermediate, "andere.example.test", _root));   // falscher Name
         Assert.False(await ConnectAsync(good, intermediate, "sws.example.test", _otherRoot)); // gleichnamiger, aber anderer Anker
-        Assert.False(await ConnectAsync(good, null, "sws.example.test", _root));              // Kette unvollständig
+        // Kette unvollständig. Eigene Zwischenstelle: Windows merkt sich die aus früheren Verbindungen und ergänzt sie beim nächsten Mal selbst.
+        using var unseen = Authority("Vorrat Test CA nie mitgeschickt", _root);
+        using var orphan = Leaf(unseen, "sws.example.test", ServerUse, 30);
+        Assert.False(await ConnectAsync(orphan, null, "sws.example.test", _root));
         Assert.False(await ConnectAsync(expired, intermediate, "sws.example.test", _root));
         Assert.False(await ConnectAsync(client, intermediate, "sws.example.test", _root));    // nicht für Server ausgestellt
         Assert.False(MicrosoftTrust.Validate(null, null, SslPolicyErrors.RemoteCertificateNotAvailable, _root));

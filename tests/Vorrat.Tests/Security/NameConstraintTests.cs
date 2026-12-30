@@ -62,6 +62,17 @@ public sealed class NameConstraintTests
     }
 
     [Fact]
+    public void A_server_known_by_its_address_only_is_trusted()
+    {
+        using var folder = new TempFolder();
+        using var server = Open(folder, new VorratOptions { DataFolder = folder.Path });
+        var certificate = server.Create([V4]).Certificate;
+        using var ca = server.Authority()!;
+        Assert.DoesNotContain("CN=", certificate.Subject); // Windows hielte ihn für einen Rechnernamen, den die Stelle nicht erlaubt
+        Assert.Equal("", Problems(certificate, ca));
+    }
+
+    [Fact]
     public void A_name_added_later_is_refused_and_changes_nothing()
     {
         using var folder = new TempFolder();

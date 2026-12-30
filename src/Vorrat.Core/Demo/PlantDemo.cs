@@ -238,6 +238,8 @@ public sealed class PlantDemo : IDemoSeeder
             var folder = Path.Combine(context.Get<DataFolder>().Root, Texts["folder"]);
             Directory.CreateDirectory(folder);
             await Db.WriteAsync(tx => context.Get<ISettings>().UpdateAsync<TransferSettings>(tx, _anna.Actor, s => s with { Folders = [folder] }), ct);
+            // Die Demo lädt keine Dateien. Mit der üblichen Reserve von 20 GB finge sie auf einem kleinen Rechner mit einer Warnung an, die nichts bedeutet.
+            await Db.WriteAsync(tx => context.Get<ISettings>().UpdateAsync<ContentSettings>(tx, _anna.Actor, s => s with { MinFreeGigabytes = 1 }), ct);
 
             var selection = context.Get<SyncSelectionService>();
             await selection.SaveAsync(_anna, new SyncSelectionInput
