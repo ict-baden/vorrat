@@ -79,6 +79,8 @@ run systemctl restart ictbaden-vorrat
 ready
 
 step "Befehle als root"
+run /opt/ictbaden/vorrat/vorrat backup >/dev/null # unmittelbar, wie aus dem Archiv
+[ -z "$(sh "find $data/ -user 0")" ] || fail "Das Programm selbst hinterlässt Dateien, die der Dienst nicht lesen kann."
 run vorrat certificate client --name updates.example.com >/dev/null
 run vorrat backup >/dev/null
 [ -z "$(sh "find $data/ -user 0")" ] || fail "Ein Befehl als root hinterlässt Dateien, die der Dienst nicht lesen kann."

@@ -106,7 +106,14 @@ internal static partial class CommandLine
                 return 0;
             }
             if (arguments.Has("info")) return Info(arguments);
-            return await RunAsync(arguments);
+            try
+            {
+                return await RunAsync(arguments);
+            }
+            finally
+            {
+                if (arguments.Words is [not "service", ..]) GiveBack(arguments);
+            }
         }
         catch (Exception ex) when (ReportToWindows(ex))
         {
@@ -178,6 +185,19 @@ internal static partial class CommandLine
         ["restore"] => throw new UsageException("Zu restore fehlt die Datei der Sicherung."),
         _ => throw new UsageException($"Den Befehl „{string.Join(' ', args.Words)}“ gibt es nicht."),
     };
+
+    /// <summary>Nach einem Befehl mit sudo: Was dabei im Datenordner entstanden ist, gehört wieder dem Dienst.</summary>
+    private static void GiveBack(Arguments args)
+    {
+        try
+        {
+            UnixOwner.GiveBack(Options(args).DataFolder);
+        }
+        catch (ConfigurationException)
+        {
+            // daran ist schon der Befehl gescheitert
+        }
+    }
 
     private static VorratOptions Options(Arguments args) => Configuration.Load(args.Value("data"), args.Overrides);
 

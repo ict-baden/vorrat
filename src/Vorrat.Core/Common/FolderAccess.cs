@@ -41,6 +41,9 @@ internal static class FolderGuard
         DataFolder.ClientAccessName + "/" + Security.ClientAuthority.AuthorityKeyFile, DataFolder.ClientAccessName + "/" + Security.ClientAuthority.ServerFile,
     ];
 
+    /// <summary>An einer der <see cref="OwnFiles"/> ist der Ordner als Datenordner zu erkennen.</summary>
+    public static bool HasOwnEntries(string path) => OwnEntries(path).Any();
+
     /// <summary>Prüft einen vorhandenen Ordner und engt seine Rechte ein.</summary>
     public static FolderAccess Secure(string path) => OperatingSystem.IsWindows() ? SecureWindows(path) : SecureUnix(path);
 

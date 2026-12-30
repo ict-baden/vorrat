@@ -4,6 +4,11 @@ All notable changes to Vorrat are documented here. Format: [Keep a Changelog](ht
 
 ## [Unreleased]
 
+### Fixed
+
+- **Linux, from the tar.gz archive:** after `sudo ./vorrat certificate client` or `restore` the service could not read the new files, and after `sudo ./vorrat backup` it could not write backups of its own. The commands now leave everything in the data folder to the account of the service. The deb and rpm packages already did this.
+- **Linux:** `service install --user` now creates the data folder for the named account, and refuses an account that does not exist.
+
 ## [1.0.0] - 2026-12-30
 
 The first public version of Vorrat, the self-hosted update server for Windows computers in plants, laboratories and isolated networks. The computers fetch their updates from it as they would from WSUS; nothing is installed on them. It runs on Windows, Linux or in a container, with SQLite or PostgreSQL.

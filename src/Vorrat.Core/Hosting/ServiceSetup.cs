@@ -43,10 +43,10 @@ internal sealed class ServiceSetup
     public int Install(string dataFolder, string? user, Action checkArguments)
     {
         checkArguments();
+        CheckUser(user);
         var program = Environment.ProcessPath ?? throw new ConfigurationException("Der Pfad des Programms ist nicht bekannt.");
         if (OperatingSystem.IsWindows())
         {
-            if (user is not null) throw new UsageException("--user gibt es nur unter Linux; der Windows-Dienst bekommt ein eigenes Dienstkonto.");
             InstallWindows(program, dataFolder);
         }
         else if (OperatingSystem.IsLinux())
@@ -58,6 +58,16 @@ internal sealed class ServiceSetup
             throw new ConfigurationException("Einen Dienst gibt es nur unter Windows und Linux (systemd).");
         }
         return 0;
+    }
+
+    /// <summary>Prüft das mit <c>--user</c> genannte Konto, bevor sich etwas ändert.</summary>
+    /// <exception cref="UsageException">Unter Windows gibt es die Angabe nicht.</exception>
+    /// <exception cref="ConfigurationException">Das Konto gibt es nicht.</exception>
+    private static void CheckUser(string? user)
+    {
+        if (user is null) return;
+        if (OperatingSystem.IsWindows()) throw new UsageException("--user gibt es nur unter Linux; der Windows-Dienst bekommt ein eigenes Dienstkonto.");
+        if (Environment.IsPrivilegedProcess && !UnixOwner.Exists(user)) throw new ConfigurationException($"Das Konto „{user}“ gibt es auf diesem Rechner nicht. Anlegen zum Beispiel mit: useradd --system {user}");
     }
 
     /// <summary>Den Dienst gibt es auf diesem Rechner schon.</summary>
@@ -180,6 +190,7 @@ internal sealed class ServiceSetup
             Console.WriteLine(unit);
             throw new ConfigurationException($"Zum Einrichten sind root-Rechte nötig. Entweder mit sudo wiederholen oder den Text oben selbst nach {UnitPath} legen.");
         }
+        if (user is not null) UnixOwner.Prepare(dataFolder, user);
         File.WriteAllText(UnitPath, unit);
         Run("systemctl", ["daemon-reload"]);
         Run("systemctl", ["enable", "--now", $"{Unit}.service"]);
