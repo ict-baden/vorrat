@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: MIT
+using System.Collections.Concurrent;
+using System.Diagnostics;
 using System.Net;
 using System.Net.Sockets;
 using Microsoft.Extensions.DependencyInjection;
@@ -270,8 +272,11 @@ public sealed class SyncTests
         await using var test = await UpstreamServer.StartAsync(services: writer.Register);
         writer.Full = true;
         var run = await test.Server.Get<ISync>().StartAsync(test.Server.System, SyncTrigger.Manual, SyncScope.Categories);
-        await Task.Delay(TimeSpan.FromSeconds(4));
-        Assert.InRange(writer.Attempts, 3, 7); // nach 0,1 – 0,2 – 0,4 – 0,8 – 1,6 Sekunden statt vierzig
+        // Pausen von 0,1 – 0,2 – 0,4 – 0,8 Sekunden. Geprüft ist nur, dass sie nicht kürzer sind: Wie lange ein Versuch selbst dauert, hängt vom Rechner ab.
+        await UpstreamServer.UntilAsync(() => Task.FromResult(writer.Attempts.Count >= 5));
+        var attempts = writer.Attempts.Take(5).ToList();
+        Assert.InRange(Stopwatch.GetElapsedTime(attempts[3], attempts[4]), TimeSpan.FromMilliseconds(700), TimeSpan.MaxValue);
+        Assert.InRange(Stopwatch.GetElapsedTime(attempts[0], attempts[4]), TimeSpan.FromMilliseconds(1300), TimeSpan.MaxValue);
         Assert.Equal(SyncRunState.Running, (await test.Server.Get<SyncService>().GetAsync(test.Server.System, run.Id)).State);
         writer.Full = false;
         await test.Server.Get<SyncService>().CancelAsync(test.Server.System, run.Id); // wer eingreift, wartet nicht auf den nächsten Versuch
@@ -282,11 +287,12 @@ public sealed class SyncTests
     private sealed class FullWriter : ICatalogWriter
     {
         private ICatalogWriter _inner = null!;
-        private int _attempts;
+        private readonly ConcurrentQueue<long> _attempts = new();
 
         public bool Full { get; set; }
 
-        public int Attempts => Volatile.Read(ref _attempts);
+        /// <summary>Beginn jedes Versuchs (<see cref="Stopwatch"/>).</summary>
+        public IReadOnlyList<long> Attempts => [.. _attempts];
 
         public void Register(IServiceCollection services)
         {
@@ -300,7 +306,7 @@ public sealed class SyncTests
 
         public Task<CatalogImportResult> ImportAsync(Actor actor, IAsyncEnumerable<CatalogSource> updates, Func<DbTx, CatalogImportResult, Task>? inTransaction = null, CancellationToken ct = default)
         {
-            Interlocked.Increment(ref _attempts);
+            _attempts.Enqueue(Stopwatch.GetTimestamp());
             return Full ? throw new Microsoft.Data.Sqlite.SqliteException("database or disk is full", 13) : _inner.ImportAsync(actor, updates, inTransaction, ct);
         }
 

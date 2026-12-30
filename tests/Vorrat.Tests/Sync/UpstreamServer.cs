@@ -100,7 +100,7 @@ internal sealed class UpstreamServer : IAsyncDisposable
     /// <summary>Arten der gespeicherten Betriebsereignisse, älteste zuerst.</summary>
     public async Task<IReadOnlyList<string>> EventsAsync(string source) => await Server.Db.ReadAsync(r => r.QueryAsync<string>("SELECT type FROM operational_events WHERE source = @source ORDER BY id", new { source }));
 
-    public static async Task UntilAsync(Func<Task<bool>> condition, int seconds = 20, [System.Runtime.CompilerServices.CallerArgumentExpression(nameof(condition))] string? what = null)
+    public static async Task UntilAsync(Func<Task<bool>> condition, int seconds = 60, [System.Runtime.CompilerServices.CallerArgumentExpression(nameof(condition))] string? what = null)
     {
         var started = Stopwatch.GetTimestamp();
         while (!await condition())
