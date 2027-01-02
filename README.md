@@ -201,6 +201,7 @@ Vorrat is published by **ICT Baden GmbH** – free and open source software unde
 | | |
 |---|---|
 | Support | free via GitHub, guaranteed with a [support contract](SUPPORT.md) |
+| Product page | [ict-baden.de/en/products/vorrat](https://ict-baden.de/en/products/vorrat/) · [deutsch](https://ict-baden.de/produkte/vorrat/) |
 | Legal notice (Impressum) | [ict-baden.de/impressum](https://ict-baden.de/impressum/) |
 | Data and privacy | [what the server stores and where it connects](docs/data-and-privacy.md) |
 | Security | [SECURITY.md](SECURITY.md) |
